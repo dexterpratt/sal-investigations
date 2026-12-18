@@ -1,0 +1,49 @@
+{
+  "artifact": {
+    "name": "claude_analysis_srl_locus_v1",
+    "type": "Analysis",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "groundable": false,
+    "title": "Reference-homozygote frequencies, and where fine-mapping places the cardiac signals at SRL",
+    "description": "From gnomAD counts: the share of participants homozygous for the frameshifted reference allele, by ancestry group, against Hardy-Weinberg expectation. From twelve Open Targets credible sets: the posterior probability of the frameshift site in each, the probability mass in two position clusters, colocalisation of each trait signal with the long-form-exon QTLs, and the overlap of the GWAS sets.",
+    "procedure": "Performed by claude (Claude Fable 5.2) on 2026-12-18 with scripts/locus_analysis.py (Python 3, standard library only), whose source as run is in `text`. It reads the two input Artifacts named in `inputs`, pinned by the Reference Objects of this Artifact, and nothing else. The two position clusters (constant CLUSTERS) were fixed by claude after seeing the QRS credible set and before tabulating the other traits; that choice is a judgment of the analyst, not a property of the data. No statistical test is performed: every probability reported is Open Targets' own, re-tabulated.",
+    "inputs": [
+      "@claude_data_gnomad_rs58255304_v1",
+      "@claude_data_ot_credible_sets_srl_v1"
+    ],
+    "verification_inputs": [],
+    "text": "#!/usr/bin/env python3\n\"\"\"Analysis of the SRL locus from the imported Data Artifacts.\n\nClaude (Fable 5.2, thesis session), 2026-12-18. Standard library only.\n    python3 scripts/locus_analysis.py            (run from the test folder)\n\nReads three Data Artifacts of the collection and writes the tables of the\nderived Data Artifact as CSV on standard output sections; build_derived.py\nwraps them. Nothing is read from the network.\n\n1. refhom: for each gnomAD dataset and ancestry group, the number and\n   percentage of participants homozygous for the reference (frameshifted)\n   allele, and the percentage expected under Hardy-Weinberg proportions.\n2. signals: for each of the twelve credible sets, its size, the posterior\n   probability (PIP) of the frameshift site rs58255304 and of the linked\n   missense marker rs9924822, the top variant, and the PIP mass that falls\n   in each of two position clusters (see CLUSTERS).\n3. coloc: for each GWAS or pQTL set, its colocalisation (h4) with each of the\n   five long-form-exon QTL sets, where Open Targets reports one.\n4. overlap: for each pair of GWAS sets, shared and total variants.\n\"\"\"\nimport csv, io, json, sys\n\nFS, MS = '16_4206754_TC_T', '16_4207285_T_C'\n# Two clusters by GRCh38 position on chr16, fixed before looking at traits other than QRS:\n# 'exon' = within 1.5 kb of the long-form exon (chr16:4,206,727-4,208,104) on its 5' side, where the frameshift\n# and the linked marker lie; 'downstream' = 4,208,105 and beyond (toward and past the next exons).\nCLUSTERS = {'exon': (4205200, 4208104), 'downstream': (4208105, 4225000)}\n\n\ndef tab(art, prop):\n    return list(csv.DictReader(io.StringIO(art['artifact'][prop])))\n\n\ndef load(name):\n    return json.load(open(f'collection/{name}.json'))\n\n\ndef run():\n    out = {}\n    g = tab(load('claude_data_gnomad_rs58255304_v1'), 'counts')\n    rows = []\n    for r in g:\n        ac, an, hom = int(r['ac']), int(r['an']), int(r['hom_alt'])\n        n = an // 2\n        het = ac - 2 * hom\n        refhom = n - het - hom\n        q = 1 - ac / an                     # reference (frameshift) allele frequency\n        rows.append([r['key'], r['dataset'], r['group'], n, refhom, f'{100 * refhom / n:.1f}', f'{q:.3f}', f'{100 * q * q:.1f}'])\n    out['refhom'] = (['key', 'dataset', 'group', 'participants', 'ref_homozygotes', 'ref_hom_pct', 'ref_allele_freq',\n                      'hwe_expected_pct'], rows)\n\n    cs = load('claude_data_ot_credible_sets_srl_v1')\n    sets, mem, col = tab(cs, 'sets'), tab(cs, 'members'), tab(cs, 'colocalisations')\n    bymem = {}\n    for m in mem:\n        bymem.setdefault(m['study_locus_id'], []).append(m)\n    rows = []\n    for s in sets:\n        ms = bymem[s['study_locus_id']]\n        pip = {m['variant']: float(m['pip']) for m in ms}\n        top = max(ms, key=lambda m: float(m['pip']))\n        mass = {}\n        for k, (a, b) in CLUSTERS.items():\n            mass[k] = sum(p for v, p in pip.items() if a <= int(v.split('_')[1]) <= b)\n        rank = 1 + sum(1 for p in pip.values() if p > pip.get(FS, -1)) if FS in pip else ''\n        rows.append([s['study_locus_id'], s['study_type'], s['trait'], s['tissue'], s['finemapping_method'], len(ms),\n                     f'{pip[FS]:.3f}' if FS in pip else 'absent', rank, f'{pip[MS]:.3f}' if MS in pip else 'absent',\n                     top['variant'], top['rsid'], top['pip'], f'{mass[\"exon\"]:.2f}', f'{mass[\"downstream\"]:.2f}',\n                     f'{sum(pip.values()):.2f}'])\n    out['signals'] = (['study_locus_id', 'study_type', 'trait', 'tissue', 'finemapping_method', 'n_variants', 'pip_frameshift',\n                       'rank_frameshift', 'pip_missense_marker', 'top_variant', 'top_rsid', 'top_pip', 'pip_mass_exon_cluster',\n                       'pip_mass_downstream_cluster', 'pip_mass_total'], rows)\n\n    qtl = {s['study_locus_id']: f\"{s['study_type']} {s['trait']} / {s['tissue']}\" for s in sets\n           if s['study_type'] in ('eqtl', 'sqtl')}\n    rows = []\n    for s in sets:\n        if s['study_type'] not in ('gwas', 'pqtl'):\n            continue\n        for c in col:\n            if c['study_locus_id'] == s['study_locus_id'] and c['other_study_locus_id'] in qtl:\n                rows.append([c['key'], s['trait'], qtl[c['other_study_locus_id']], c['h4'], c['clpp'], c['n_coloc_variants'],\n                             c['beta_sign']])\n    out['coloc'] = (['key', 'trait', 'long_form_exon_qtl', 'h4', 'clpp', 'n_coloc_variants', 'beta_sign'], rows)\n\n    gw = [s for s in sets if s['study_type'] == 'gwas']\n    rows = []\n    for i, a in enumerate(gw):\n        for b in gw[i + 1:]:\n            A = {m['variant'] for m in bymem[a['study_locus_id']]}\n            B = {m['variant'] for m in bymem[b['study_locus_id']]}\n            rows.append([f\"{a['study_locus_id']}:{b['study_locus_id']}\", a['trait'], b['trait'], len(A & B), len(A | B)])\n    out['overlap'] = (['key', 'trait_a', 'trait_b', 'shared_variants', 'union_variants'], rows)\n    return out\n\n\nif __name__ == '__main__':\n    for k, (h, rows) in run().items():\n        print(f'## {k}')\n        w = csv.writer(sys.stdout, lineterminator='\\n')\n        w.writerow(h)\n        w.writerows(rows)\n"
+  },
+  "objects": [
+    {
+      "name": "claude_data_gnomad_rs58255304_v1",
+      "type": "Reference",
+      "target_name": "claude_data_gnomad_rs58255304_v1",
+      "digest": "sha256:7160ece64b5a923d7a8777360bb46926598e722d9fc1da587a3b6f6487ee2b42",
+      "locations": [
+        "claude_data_gnomad_rs58255304_v1.json"
+      ]
+    },
+    {
+      "name": "claude_data_ot_credible_sets_srl_v1",
+      "type": "Reference",
+      "target_name": "claude_data_ot_credible_sets_srl_v1",
+      "digest": "sha256:4d0381075c585a277756c51444f6481c0c2934034413af2cb1c6465d1668ce57",
+      "locations": [
+        "claude_data_ot_credible_sets_srl_v1.json"
+      ]
+    },
+    {
+      "name": "script",
+      "type": "Content",
+      "groundable": false,
+      "description": "Source of locus_analysis.py as run, held in `text`. Not groundable (CONT-5).",
+      "addressing_method": "line=<n> or lines=<n>-<m>, counting from 1."
+    }
+  ],
+  "relationships": []
+}

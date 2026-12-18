@@ -1,0 +1,103 @@
+{
+  "artifact": {
+    "name": "claude_data_assum2022_srl_protein_v1",
+    "type": "Data",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "title": "Genetic associations with sarcalumenin protein in human right atrial appendage (Assum et al. 2022), SRL locus",
+    "description": "From the full cis association results of a study of about 75 patients undergoing bypass surgery, protein by mass spectrometry at gene level (all forms of sarcalumenin together). `pqtl`: protein abundance. `res_pqtl`: protein after regressing out the gene's mRNA. `ratio_qtl`, if present: protein-to-mRNA ratio. `beta` is per copy of `effect_allele` as the study's allele map gives it. The study did not test rs58255304 or rs9924822. Positions are GRCh37; `pos_grch38` subtracts 50,001, which holds across this interval.",
+    "authors": [
+      "Assum I",
+      "Krause J",
+      "Scheinhardt MO",
+      "Müller C",
+      "Hammer E",
+      "Börschel CS",
+      "Völker U",
+      "Conradi L",
+      "Geelhoed B",
+      "Zeller T",
+      "Schnabel RB",
+      "Heinig M"
+    ],
+    "import_method": "Files of Zenodo record 7335298 (extended data of Assum et al. 2022, Nat Commun, doi:10.1038/s41467-022-27953-1) were streamed by claude on 2026-12-18 with pulls/assum2022/fetch.py, which hashes each whole file and keeps the header and the rows whose gene is SRL. Rows within chr16:4,250,000-4,275,000 are given here; numbers are rounded (beta 4 decimals, P 3 significant figures). The effect allele was joined from the study's allele map by rs_id. Result files present: pqtl, res_pqtl, ratio_qtl.",
+    "summary": "analysis,tests_for_srl,min_pos_grch37,max_pos_grch37,tests_in_window,frameshift_or_marker_tested,best_rs_id,best_p,best_beta,min_fdr,tests_p_below_0.001\npqtl,2827,3239913,5285520,26,0,rs889805,0.00079,-0.3661,0.315,5\nres_pqtl,2827,3239913,5285520,26,0,rs4785955,0.00715,-0.4437,0.687,0\nratio_qtl,2827,3239913,5285520,26,0,rs1104967,0.000173,-0.4202,0.326,8\n",
+    "pqtl": "rs_id,pos_grch37,pos_grch38,allele1,allele2,effect_allele,beta,t,p,fdr\nrs9922685,4250023,4200022,G,A,,-0.5952,-1.767,0.0821,0.901\nrs879150,4250892,4200891,A,C,,0.0003,0.002,0.998,1.000\nrs879151,4250915,4200914,C,A,,0.0357,0.290,0.773,0.993\nrs889807,4258173,4208172,T,C,C,-0.3555,-3.477,0.000926,0.345\nrs1110164,4258308,4208307,A,G,G,-0.3587,-3.485,0.000901,0.341\nrs1104967,4258312,4208311,G,A,A,-0.3588,-3.486,0.0009,0.340\nrs889806,4258395,4208394,G,C,C,-0.3638,-3.515,0.000821,0.323\nrs889805,4258513,4208512,T,C,C,-0.3661,-3.527,0.00079,0.315\nrs11640587,4264223,4214222,C,G,G,-0.3032,-2.694,0.00903,0.690\nrs8053160,4264859,4214858,A,C,,-0.3205,-2.229,0.0294,0.821\nrs9923728,4266716,4216715,C,T,,-0.3368,-2.392,0.0198,0.783\nrs9931443,4266845,4216844,G,C,,-0.3391,-2.397,0.0195,0.780\nrs13335141,4267541,4217540,A,C,,-0.3375,-2.394,0.0197,0.782\nrs1981570,4267605,4217604,C,A,,-0.3410,-2.416,0.0186,0.777\nrs2386884,4268313,4218312,G,A,,-0.1094,-0.452,0.653,0.988\nrs7186614,4268606,4218605,G,A,,-0.0912,-0.394,0.695,0.990\nrs11859130,4268801,4218800,A,G,,-0.1112,-0.457,0.65,0.988\nrs11864532,4268804,4218803,G,T,,-0.1087,-0.447,0.657,0.989\nrs11864561,4268910,4218909,C,T,,-0.1090,-0.448,0.656,0.989\nrs11863701,4268935,4218934,C,A,,-0.1105,-0.455,0.651,0.988\nrs78723212,4269691,4219690,G,C,,-0.1103,-0.450,0.654,0.989\nrs17136902,4270070,4220069,T,C,,-0.1080,-0.436,0.664,0.989\nrs61241292,4270173,4220172,C,T,,-0.1095,-0.441,0.661,0.989\nrs61616536,4270204,4220203,T,C,,-0.1081,-0.436,0.665,0.989\nrs57870167,4270315,4220314,G,A,,-0.1096,-0.441,0.661,0.989\nrs8056036,4270770,4220769,A,G,,-0.1078,-0.430,0.669,0.990\n",
+    "res_pqtl": "rs_id,pos_grch37,pos_grch38,allele1,allele2,effect_allele,beta,t,p,fdr\nrs9922685,4250023,4200022,G,A,,-0.3109,-0.811,0.421,0.979\nrs879150,4250892,4200891,A,C,,0.0011,0.008,0.994,1.000\nrs879151,4250915,4200914,C,A,,0.0120,0.089,0.929,0.999\nrs889807,4258173,4208172,T,C,C,-0.2922,-2.352,0.0224,0.814\nrs1110164,4258308,4208307,A,G,G,-0.2941,-2.355,0.0223,0.813\nrs1104967,4258312,4208311,G,A,A,-0.2941,-2.354,0.0223,0.813\nrs889806,4258395,4208394,G,C,C,-0.2989,-2.377,0.0211,0.806\nrs889805,4258513,4208512,T,C,C,-0.3011,-2.386,0.0206,0.805\nrs11640587,4264223,4214222,C,G,G,-0.2245,-1.629,0.109,0.934\nrs8053160,4264859,4214858,A,C,,-0.2251,-1.389,0.171,0.951\nrs9923728,4266716,4216715,C,T,,-0.2400,-1.501,0.139,0.945\nrs9931443,4266845,4216844,G,C,,-0.2413,-1.502,0.139,0.945\nrs13335141,4267541,4217540,A,C,,-0.2408,-1.504,0.138,0.944\nrs1981570,4267605,4217604,C,A,,-0.2100,-1.310,0.196,0.956\nrs2386884,4268313,4218312,G,A,,0.0919,0.317,0.753,0.995\nrs7186614,4268606,4218605,G,A,,0.1421,0.521,0.605,0.988\nrs11859130,4268801,4218800,A,G,,0.0869,0.298,0.767,0.995\nrs11864532,4268804,4218803,G,T,,0.0932,0.320,0.75,0.995\nrs11864561,4268910,4218909,C,T,,0.0924,0.317,0.752,0.995\nrs11863701,4268935,4218934,C,A,,0.0785,0.270,0.789,0.995\nrs78723212,4269691,4219690,G,C,,0.0907,0.309,0.758,0.995\nrs17136902,4270070,4220069,T,C,,0.0921,0.311,0.757,0.995\nrs61241292,4270173,4220172,C,T,,0.0909,0.307,0.76,0.995\nrs61616536,4270204,4220203,T,C,,0.0915,0.309,0.758,0.995\nrs57870167,4270315,4220314,G,A,,0.0901,0.304,0.762,0.995\nrs8056036,4270770,4220769,A,G,,0.0897,0.301,0.765,0.995\n",
+    "ratio_qtl": "rs_id,pos_grch37,pos_grch38,allele1,allele2,effect_allele,beta,t,p,fdr\nrs9922685,4250023,4200022,G,A,,-0.2578,-0.733,0.467,0.984\nrs879150,4250892,4200891,A,C,,0.1014,0.752,0.456,0.984\nrs879151,4250915,4200914,C,A,,0.1159,0.860,0.393,0.980\nrs889807,4258173,4208172,T,C,C,-0.4177,-4.026,0.000175,0.327\nrs1110164,4258308,4208307,A,G,G,-0.4201,-4.029,0.000174,0.326\nrs1104967,4258312,4208311,G,A,A,-0.4202,-4.029,0.000173,0.326\nrs889806,4258395,4208394,G,C,C,-0.4213,-4.004,0.000188,0.336\nrs889805,4258513,4208512,T,C,C,-0.4235,-4.009,0.000185,0.334\nrs11640587,4264223,4214222,C,G,G,-0.3995,-3.702,0.000496,0.450\nrs8053160,4264859,4214858,A,C,,-0.0646,-0.416,0.679,0.990\nrs9923728,4266716,4216715,C,T,,-0.0461,-0.300,0.765,0.993\nrs9931443,4266845,4216844,G,C,,-0.0463,-0.300,0.765,0.993\nrs13335141,4267541,4217540,A,C,,-0.0460,-0.299,0.766,0.993\nrs1981570,4267605,4217604,C,A,,-0.2009,-1.334,0.188,0.959\nrs2386884,4268313,4218312,G,A,,-0.5030,-1.857,0.0686,0.901\nrs7186614,4268606,4218605,G,A,,-0.5136,-2.028,0.0475,0.878\nrs11859130,4268801,4218800,A,G,,-0.5052,-1.849,0.0699,0.902\nrs11864532,4268804,4218803,G,T,,-0.5008,-1.833,0.0722,0.903\nrs11864561,4268910,4218909,C,T,,-0.5008,-1.834,0.0721,0.903\nrs11863701,4268935,4218934,C,A,,-0.4818,-1.763,0.0835,0.914\nrs78723212,4269691,4219690,G,C,,-0.5046,-1.837,0.0716,0.903\nrs17136902,4270070,4220069,T,C,,-0.5043,-1.814,0.0751,0.905\nrs61241292,4270173,4220172,C,T,,-0.5058,-1.817,0.0746,0.904\nrs61616536,4270204,4220203,T,C,,-0.5052,-1.815,0.075,0.905\nrs57870167,4270315,4220314,G,A,,-0.5064,-1.817,0.0747,0.904\nrs8056036,4270770,4220769,A,G,,-0.5088,-1.815,0.075,0.905\n"
+  },
+  "objects": [
+    {
+      "name": "file_pqtl",
+      "type": "Content",
+      "groundable": false,
+      "description": "The whole result file pQTL_right_atrial_appendage_allpairs_clump.txt (841411993 bytes) as streamed 2026-12-18; not kept. The rows for gene SRL are kept in pulls/assum2022/.",
+      "addressing_method": "The whole file.",
+      "location": "https://zenodo.org/api/records/7335298/files/pQTL_right_atrial_appendage_allpairs_clump.txt/content",
+      "access_method": "Open download from Zenodo record 7335298 (doi:10.5281/zenodo.7335298).",
+      "content_digest": "sha256:f066bd03feb14244b3630d4a465151a6d7854058b8c1fb1e97dfb1a20d17ca4a"
+    },
+    {
+      "name": "pqtl",
+      "type": "Content",
+      "groundable": true,
+      "description": "Rows of pQTL_right_atrial_appendage_allpairs_clump.txt for gene SRL within chr16:4,250,000-4,275,000 (GRCh37).",
+      "addressing_method": "Held as CSV in the `pqtl` property. row=<rs_id>&col=<column name> addresses one value; row=<rs_id> alone addresses a row."
+    },
+    {
+      "name": "file_res_pqtl",
+      "type": "Content",
+      "groundable": false,
+      "description": "The whole result file res_pQTL_right_atrial_appendage_allpairs_clump.txt (783320877 bytes) as streamed 2026-12-18; not kept. The rows for gene SRL are kept in pulls/assum2022/.",
+      "addressing_method": "The whole file.",
+      "location": "https://zenodo.org/api/records/7335298/files/res_pQTL_right_atrial_appendage_allpairs_clump.txt/content",
+      "access_method": "Open download from Zenodo record 7335298 (doi:10.5281/zenodo.7335298).",
+      "content_digest": "sha256:d717610e1b71a7385e9ac359ab70117f71229848336d8776526da392294c99e5"
+    },
+    {
+      "name": "res_pqtl",
+      "type": "Content",
+      "groundable": true,
+      "description": "Rows of res_pQTL_right_atrial_appendage_allpairs_clump.txt for gene SRL within chr16:4,250,000-4,275,000 (GRCh37).",
+      "addressing_method": "Held as CSV in the `res_pqtl` property. row=<rs_id>&col=<column name> addresses one value; row=<rs_id> alone addresses a row."
+    },
+    {
+      "name": "file_ratio_qtl",
+      "type": "Content",
+      "groundable": false,
+      "description": "The whole result file ratioQTL_right_atrial_appendage_allpairs_clump.txt (782925939 bytes) as streamed 2026-12-18; not kept. The rows for gene SRL are kept in pulls/assum2022/.",
+      "addressing_method": "The whole file.",
+      "location": "https://zenodo.org/api/records/7335298/files/ratioQTL_right_atrial_appendage_allpairs_clump.txt/content",
+      "access_method": "Open download from Zenodo record 7335298 (doi:10.5281/zenodo.7335298).",
+      "content_digest": "sha256:1af2e76cadd3bc506a25fef815569e06cb9f43389dad2d2c39d1bf5690f849a4"
+    },
+    {
+      "name": "ratio_qtl",
+      "type": "Content",
+      "groundable": true,
+      "description": "Rows of ratioQTL_right_atrial_appendage_allpairs_clump.txt for gene SRL within chr16:4,250,000-4,275,000 (GRCh37).",
+      "addressing_method": "Held as CSV in the `ratio_qtl` property. row=<rs_id>&col=<column name> addresses one value; row=<rs_id> alone addresses a row."
+    },
+    {
+      "name": "file_allele_map",
+      "type": "Content",
+      "groundable": false,
+      "description": "map_AFHRI_B_effect_alleles.txt as streamed; not kept.",
+      "addressing_method": "The whole file.",
+      "location": "https://zenodo.org/api/records/7335298/files/map_AFHRI_B_effect_alleles.txt/content",
+      "access_method": "Open download from Zenodo record 7335298.",
+      "content_digest": "sha256:2fc495e9cef1b4092fa61ea6d1526da1b09f9025b8380031606628b723b9cfb0"
+    },
+    {
+      "name": "summary",
+      "type": "Content",
+      "groundable": true,
+      "description": "One row per result file: tests for SRL, whether the frameshift site was tested, best result.",
+      "addressing_method": "Held as CSV in the `summary` property. row=<analysis>&col=<column name> addresses one value; row=<analysis> alone addresses a row."
+    }
+  ],
+  "relationships": []
+}

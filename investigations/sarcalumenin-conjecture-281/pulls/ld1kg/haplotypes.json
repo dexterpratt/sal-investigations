@@ -1,0 +1,118 @@
+{
+ "source": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr16.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+ "panel": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/20130606_g1k_3202_samples_ped_population.txt",
+ "region": [
+  4206700,
+  4208600
+ ],
+ "frameshift_site_present": true,
+ "pairs": {
+  "4208172_T_C": {
+   "ALL": {
+    "ref_T": 2990,
+    "del_C": 2719,
+    "ref_C": 186,
+    "del_T": 509
+   },
+   "EUR": {
+    "ref_T": 605,
+    "del_C": 617,
+    "ref_C": 36,
+    "del_T": 8
+   },
+   "AFR": {
+    "del_T": 462,
+    "ref_T": 360,
+    "del_C": 942,
+    "ref_C": 22
+   },
+   "EAS": {
+    "ref_T": 795,
+    "del_C": 366,
+    "del_T": 7,
+    "ref_C": 2
+   },
+   "SAS": {
+    "ref_T": 713,
+    "del_C": 443,
+    "del_T": 15,
+    "ref_C": 31
+   },
+   "AMR": {
+    "del_C": 351,
+    "ref_C": 95,
+    "del_T": 17,
+    "ref_T": 517
+   }
+  },
+  "4208512_T_C": {
+   "ALL": {
+    "ref_T": 3001,
+    "del_C": 2964,
+    "ref_C": 175,
+    "del_T": 264
+   },
+   "EUR": {
+    "ref_T": 603,
+    "del_C": 622,
+    "ref_C": 38,
+    "del_T": 3
+   },
+   "AFR": {
+    "del_C": 1201,
+    "ref_T": 370,
+    "del_T": 203,
+    "ref_C": 12
+   },
+   "EAS": {
+    "ref_T": 796,
+    "del_C": 339,
+    "del_T": 34,
+    "ref_C": 1
+   },
+   "SAS": {
+    "ref_T": 712,
+    "del_C": 443,
+    "ref_C": 32,
+    "del_T": 15
+   },
+   "AMR": {
+    "del_C": 359,
+    "ref_C": 92,
+    "del_T": 9,
+    "ref_T": 520
+   }
+  },
+  "4207285_T_C": {
+   "ALL": {
+    "ref_T": 3175,
+    "del_C": 3224,
+    "ref_C": 1,
+    "del_T": 4
+   },
+   "EUR": {
+    "ref_T": 641,
+    "del_C": 622,
+    "del_T": 3
+   },
+   "AFR": {
+    "del_C": 1404,
+    "ref_T": 382
+   },
+   "EAS": {
+    "ref_T": 796,
+    "del_C": 373,
+    "ref_C": 1
+   },
+   "SAS": {
+    "ref_T": 744,
+    "del_C": 457,
+    "del_T": 1
+   },
+   "AMR": {
+    "del_C": 368,
+    "ref_T": 612
+   }
+  }
+ }
+}

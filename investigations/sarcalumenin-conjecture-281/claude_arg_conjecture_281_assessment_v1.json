@@ -1,0 +1,245 @@
+{
+  "artifact": {
+    "name": "claude_arg_conjecture_281_assessment_v1",
+    "type": "Argument",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "primary_claim": "C0",
+    "title": "Assessment of conjecture 281 against public data",
+    "purpose": "To say how far the conjecture, and its proposed cardiac consequence, can be tested without new experiments, and what the public data show. Written as an end-to-end test of SAL-0.1 and for discussion with the conjecture's authors.",
+    "verdict": "The RNA-level part is supported: the reference allele is common exactly as stated, and the haplotype lowers long-form exon use, with the frameshift site favoured over the one rival the page itself names. The protein-level part, which is the conjecture as worded, remains a prediction: no form-specific measurement in tissue by genotype exists in what was examined, and the atrial data the page drew on shows nothing passing its criterion. For the cardiac consequence, the QRS association is supported and credibly shares its causal variant with exon use, but mediation by the protein is unresolved; attribution of the heart-rate and cardiomyopathy associations to the frameshift site specifically is not supported, though the page claims only linked variants. The proposed mechanism through SERCA2a rests on mice lacking both forms and on cell experiments that do not identify the form.",
+    "rationale": "Checked independently of the page and in agreement with it: the genotype counts, the colocalisation of QRS with exon use, the direction of effect. Added to it: posterior weights for the frameshift site and rs9924822 by tissue; the low weight of the frameshift site in the heart-rate and cardiomyopathy credible sets; the exact sub-threshold atrial numbers with counted phase; and, from reading the cited mouse papers in full, that the knockout removes both forms, that no paper identifies the form in its cell experiments, and that the knockout has a longer QRS, which bears only on a partial-loss reading the page does not make. Not testable from summary data: whether the effect appears only under sustained load. Weak points of this assessment: every probability is Open Targets' own, not recomputed; cluster boundaries are the builder's; the plasma affinity-assay conflict was taken from the page; the first version overstated three points and was corrected after a cold read by Codex (GPT-6.3 Astra), recorded in notes/spec-recast/sarcalumenin-codex-review.md. The decisive experiments are cheap: long-form peptides by genotype in existing heart or muscle proteomes, and a conditional analysis of heart rate with the indel directly genotyped."
+  },
+  "objects": [
+    {
+      "name": "C0",
+      "type": "Claim",
+      "statement": "A common frameshifted reference allele of SRL lowers long-form sarcalumenin and shortens most of what remains in heart and skeletal muscle of homozygotes, with a small cardiac electrical consequence.",
+      "scope": "Humans homozygous for the reference allele at rs58255304. Assessed on public summary data and literature available 2026-12-18."
+    },
+    {
+      "name": "C1",
+      "type": "Claim",
+      "statement": "The frameshifted allele is common: about a quarter of European-ancestry and half of East Asian-ancestry participants are homozygous for it.",
+      "scope": "gnomAD v4 genomes."
+    },
+    {
+      "name": "C2",
+      "type": "Claim",
+      "statement": "The reference haplotype lowers long-form exon use; the effect is attributable to the frameshift site or the linked rs9924822.",
+      "scope": "Human muscle and left ventricle; mRNA."
+    },
+    {
+      "name": "C3",
+      "type": "Claim",
+      "statement": "Lower long-form protein in muscle is not established.",
+      "scope": "Human tissue protein."
+    },
+    {
+      "name": "C4",
+      "type": "Claim",
+      "statement": "The QRS association credibly shares a causal variant with the exon effect, mediation by the protein being unresolved; the heart-rate and cardiomyopathy associations hold for linked variants and are not attributable to the frameshift site specifically.",
+      "scope": "Public GWAS fine-mapping."
+    },
+    {
+      "name": "C5",
+      "type": "Claim",
+      "statement": "A mechanism through SERCA2a is plausible from mouse work but untested for the long form.",
+      "scope": "Mouse whole-gene knockout."
+    },
+    {
+      "name": "G1",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.refhom#refhom.row=genome_all&col=ref_hom_pct",
+      "rationale": "22.8% of 75,984 gnomAD genomes are reference homozygotes: the page's figure, recomputed from the counts.",
+      "criterion": "A recomputed figure differing from the page's would have counted against the page's account."
+    },
+    {
+      "name": "G2",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.refhom#refhom.row=genome_nfe&col=ref_hom_pct",
+      "rationale": "European (non-Finnish) ancestry: 26.5%."
+    },
+    {
+      "name": "G3",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.refhom#refhom.row=genome_eas&col=ref_hom_pct",
+      "rationale": "East Asian ancestry: 52.3%."
+    },
+    {
+      "name": "G4",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.refhom#refhom.row=genome_afr&col=ref_hom_pct",
+      "rationale": "African ancestry: 6.2%, the low end of the range."
+    },
+    {
+      "name": "G5",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_splicing_variant_v1.verdict",
+      "rationale": "Relies on that Argument's verdict: supported, with rs9924822 as the one alternative."
+    },
+    {
+      "name": "G6",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_protein_v1.verdict",
+      "rationale": "Relies on that Argument's verdict: unresolved."
+    },
+    {
+      "name": "G7",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_qrs_v1.verdict",
+      "rationale": "Relies on that Argument's verdict: association supported, shared signal credible, mediation unresolved."
+    },
+    {
+      "name": "G8",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_rate_hcm_v1.verdict",
+      "rationale": "Relies on that Argument's verdict: association with linked variants stands; attribution to the site not supported."
+    },
+    {
+      "name": "G9",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_function_v1.verdict",
+      "rationale": "Relies on that Argument's verdict: supported for the whole gene in mouse, not for the long form."
+    },
+    {
+      "name": "G10",
+      "type": "Ground",
+      "citation": "@claude_arg_conjecture_281_v1",
+      "rationale": "The conjecture's own reasoning, as extracted: this assessment follows its structure and tests its steps."
+    },
+    {
+      "name": "G11",
+      "type": "Ground",
+      "citation": "@claude_arg_conjecture_281_cardiac_v1.C0",
+      "rationale": "The proposed cardiac consequence as the page states it, with its scope: the Claim under test in C4."
+    },
+    {
+      "name": "G12",
+      "type": "Ground",
+      "citation": "@claude_model_srl_pathway_v1.network#edges.edge=3",
+      "rationale": "The Model edge from long-form mRNA to long-form protein, whose status is unresolved: the step on which the conjecture as worded turns."
+    },
+    {
+      "name": "A1",
+      "type": "Assumption",
+      "rationale": "Premise: Open Targets release 26.09 fine-mapping and colocalisation are sound for this locus. They were re-tabulated, not recomputed."
+    },
+    {
+      "name": "claude_arg_conjecture_281_cardiac_v1",
+      "type": "Reference",
+      "target_name": "claude_arg_conjecture_281_cardiac_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_cardiac_v1.json"
+      ],
+      "digest": "sha256:836a8fe36501949954a9be9c631dbd9fdd38acd7756c7b91777db11cbecbdc66"
+    },
+    {
+      "name": "claude_arg_conjecture_281_v1",
+      "type": "Reference",
+      "target_name": "claude_arg_conjecture_281_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_v1.json"
+      ],
+      "digest": "sha256:4da24e169d26383b26b26f403b831a5a9a6aa14e87c595209acda2aa2c0cd5e1"
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C1"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C2"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C3"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C4"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G4"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G6"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C4",
+      "target": "G7"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C4",
+      "target": "G8"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C5",
+      "target": "G9"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C0",
+      "target": "G10"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C4",
+      "target": "G11"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C0",
+      "target": "G12"
+    },
+    {
+      "rel": "assumes",
+      "source": "C0",
+      "target": "A1"
+    }
+  ]
+}

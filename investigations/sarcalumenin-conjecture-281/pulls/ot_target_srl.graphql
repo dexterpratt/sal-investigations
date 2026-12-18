@@ -1,0 +1,9 @@
+query T($id: String!) {
+  meta { dataVersion { year month iteration } }
+  target(ensemblId: $id) {
+    id approvedSymbol approvedName
+    geneticConstraint { constraintType oe oeLower oeUpper score }
+    mousePhenotypes { modelPhenotypeLabel modelPhenotypeClasses { label } biologicalModels { allelicComposition geneticBackground literature } }
+    credibleSets(page: {index: 0, size: 200}) { count rows { studyLocusId studyId studyType pValueMantissa pValueExponent beta variant { id rsIds } study { traitFromSource projectId nSamples pubmedId publicationFirstAuthor biosample { biosampleName } } locus(variantIds: ["16_4206754_TC_T"]) { rows { posteriorProbability } } } }
+  }
+}

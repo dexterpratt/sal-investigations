@@ -1,0 +1,146 @@
+{
+  "artifact": {
+    "name": "claude_data_survey_srl_protein_v1",
+    "type": "Data",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "produced_by": "@claude_analysis_survey_srl_protein_v1",
+    "title": "Result of the search for sarcalumenin protein in human muscle by SRL genotype, 2026-12-18",
+    "description": "What was searched, what came back and what was read. `queries`: one row per query with its hit count and the number of hits meeting the criterion. `candidates`: the studies read or identified, how each was examined, and whether its supplementary tables, where a result would be, were examined. Criterion: A hit qualifies if it reports the amount of sarcalumenin protein, of any form, in human heart or skeletal muscle in relation to genotype at the SRL locus (rs58255304, rs9924822 or any other cis variant).",
+    "queries": "key,role,query,hit_count,hits_retrieved,screened_by,meeting_criterion,note\ncontrol_frameshift,control,sarcalumenin AND frameshift,26,26,titles,0,\"FAILED: PMID 39488654, which reports the SRL frameshift, was not retrieved; it names SRL only in a supplementary table\"\nq1_pqtl,search,\"(sarcalumenin OR \"\"SRL\"\") AND (pQTL OR \"\"protein quantitative trait\"\")\",32,32,titles,0,\"none qualifies; 16 of 32 are conference abstract books; PMID 42064289 names SRL among genes associated with cardiac imaging traits, from plasma pQTLs\"\nq2_variant_ids,search,rs58255304 OR rs9924822 OR rs201805957,0,0,none,0,no hits: variant identifiers are not found in indexed text\nq3_isoform_genotype,search,\"sarcalumenin AND human AND (genotype OR polymorphism OR allele OR frameshift OR \"\"loss-of-function\"\") AND (\"\"western blot\"\" OR immunoblot OR proteomic OR proteomics OR \"\"mass spectrometry\"\")\",102,102,titles,0,\"none qualifies; PMID 38456420 quantifies the long form in human heart, not by genotype\"\nq4_tissue_pqtl_heart,dataset discovery,\"(TITLE:pQTL OR TITLE:\"\"protein quantitative trait\"\" OR ABSTRACT:pQTL OR ABSTRACT:\"\"protein quantitative trait loci\"\") AND (ABSTRACT:myocardium OR ABSTRACT:\"\"heart tissue\"\" OR ABSTRACT:\"\"cardiac tissue\"\" OR ABSTRACT:atrial OR ABSTRACT:ventricle OR ABSTRACT:ventricular) AND (ABSTRACT:proteomics OR ABSTRACT:proteome OR ABSTRACT:\"\"mass spectrometry\"\")\",10,10,titles,0,one tissue pQTL study found: PMID 35064145 (atrial appendage)\nq5_tissue_pqtl_muscle,dataset discovery,\"(TITLE:pQTL OR TITLE:\"\"protein quantitative trait\"\" OR ABSTRACT:pQTL OR ABSTRACT:\"\"protein quantitative trait loci\"\") AND ABSTRACT:\"\"skeletal muscle\"\" AND (ABSTRACT:proteomics OR ABSTRACT:proteome OR ABSTRACT:\"\"mass spectrometry\"\")\",4,4,titles,0,\"one tissue pQTL study found: PMID 41456820 (skeletal muscle, liver, arteries)\"\ncontrol_abstract,control,sarcalumenin AND SERCA2a AND (TITLE:sarcalumenin),5,5,titles,0,\"passed: retrieved PMID 18006473 and PMID 19502553, known to be relevant\"\nq6_gtex_proteome,dataset discovery,\"TITLE:\"\"quantitative proteome map of the human body\"\" OR (TITLE:proteome AND TITLE:GTEx)\",2,2,titles,0,PMID 32916130: proteomes of 32 tissues from 14 genotyped GTEx donors\nq7_sar_human_protein,search,(TITLE:sarcalumenin OR ABSTRACT:sarcalumenin) AND (ABSTRACT:human OR ABSTRACT:patients OR ABSTRACT:patient),12,12,titles,0,\"none qualifies; human studies of sarcalumenin protein concern ageing, tubular aggregates and ACTN3 genotype, none SRL genotype\"\nall_searches,total,\"q1, q2, q3 and q7 together (not de-duplicated)\",146,146,titles,0,no hit meets the criterion\n",
+    "candidates": "key,study,what_it_measured,basis_examined,mentions_of_gene_in_text,meets_criterion,supplementary_tables,note\npmid_35064145,\"Assum et al. 2022, Nat Commun, 10.1038/s41467-022-27953-1\",\"human atrial appendage; mass spectrometry; cis-pQTLs for 1,337 proteins\",full text (PubMed Central),0,no,\"examined (MOESM4, all 41 sheets)\",\"Sarcalumenin protein WAS measured, at gene level (all forms together), in about 73 people. It is absent from the list of significant cis-pQTLs (FDR 0.05) and has no significant cis-eQTL in this cohort; protein and mRNA are uncorrelated (r = 0.09, P = 0.44). Statistics for non-significant pairs are not in the workbook but in a Zenodo deposit, examined afterwards and held as claude_data_assum2022_srl_protein_v1: a nominal association at linked variants is there. A gene-level null in 73 people does not test a long-form-specific effect: an effect of 0.47 SD per allele would give P near 0.006, short of the study's threshold.\"\npmid_41456820,\"Mol Metab 2026, 10.1016/j.molmet.2025.102314\",\"human skeletal muscle, liver, aorta, mammary artery; Olink affinity panels; 284 patients (STARNET)\",full text (PubMed Central),0,no,\"examined (mmc1, all 16 sheets)\",\"Sarcalumenin is not among the 2,928 Olink assays used, so it was not measured in muscle or any tissue. (CASQ2, HRC and ITGB6 are on the panel.) The second supplementary file, a 29 MB document, was not opened.\"\nfang_five_tissues,\"Fang et al., cited as reference 37 of PMID 41456820\",\"human liver, colon, heart, lung, thyroid; mass spectrometry; 1,981 cis-pQTLs over 10,841 proteins\",not retrieved; known only from the citing sentence,0,unknown,unexamined,The paper was not identified or obtained.\npmid_32916130,\"Jiang et al. 2020, Cell, 10.1016/j.cell.2020.08.036\",\"GTEx: 201 samples, 32 tissues, 14 genotyped donors; mass spectrometry; PRIDE PXD016999\",full text (PubMed Central),0,no,not applicable,Reports no analysis by SRL genotype. Fourteen donors could show a large difference between homozygotes but not test it.\npmid_38456420,\"J Proteome Res 2024, 10.1021/acs.jproteome.3c00789\",\"reanalysis of human heart proteomes (PXD008722, PXD006675) and GTEx (PXD016999) for protein isoforms\",full text (PubMed Central),5,no,not applicable,Detects and quantifies the long form of sarcalumenin (UniProt Q86TD4-1) by isoform-specific peptides in human heart. Not by genotype. Shows the measurement is feasible in public data.\npmid_42064289,\"Life Metab 2026, 10.1093/lifemeta/loag001\",plasma pQTLs integrated with cardiac MRI traits,full text (PubMed Central),1,no,not applicable,\"Names SRL among eight genes associated with imaging traits; plasma, not tissue.\"\npmid_39488654,\"Lopes-Marques et al. 2024, Hum Genet, 10.1007/s00439-024-02715-9\",polymorphic pseudogenes; the control paper,full text (PubMed Central),0,no,not applicable,Does not name SRL in its text at all: the gene appears only in supplementary material. This is why the control query failed.\n"
+  },
+  "objects": [
+    {
+      "name": "queries",
+      "type": "Content",
+      "groundable": true,
+      "description": "Queries, hit counts and screening outcome.",
+      "addressing_method": "Held as CSV in the `queries` property. row=<key>&col=<column name> addresses one value; row=<key> alone addresses a row."
+    },
+    {
+      "name": "candidates",
+      "type": "Content",
+      "groundable": true,
+      "description": "Studies read or identified, and how far each was examined.",
+      "addressing_method": "Held as CSV in the `candidates` property. row=<key>&col=<column name> addresses one value; row=<key> alone addresses a row."
+    },
+    {
+      "name": "response_control_frameshift",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query control_frameshift, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_control_frameshift.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:616afde371b82710ba743293e797d14dde3bf7a3f60f98a4fef2696c80413382"
+    },
+    {
+      "name": "response_q1_pqtl",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q1_pqtl, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q1_pqtl.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:e0a545213dbd2a35f3886ca68230a45b406d3679c7a4c0acccbe3ac8570b5bb4"
+    },
+    {
+      "name": "response_q2_variant_ids",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q2_variant_ids, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q2_variant_ids.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:a2d7891d730b3715dc631fd0736c9002dda74e915ca9eca80d953d14f0fb0145"
+    },
+    {
+      "name": "response_q3_isoform_genotype",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q3_isoform_genotype, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q3_isoform_genotype.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:8834da0ea5bb28d10e7cb4f096ad734cc34af42423c9ce3bcd9bf8c16be3fbc7"
+    },
+    {
+      "name": "response_q4_tissue_pqtl_heart",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q4_tissue_pqtl_heart, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q4_tissue_pqtl_heart.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:16876cf9e300070f719449e3246dbbb81fa6b60d66e83630f26d2b95c7b6f547"
+    },
+    {
+      "name": "response_q5_tissue_pqtl_muscle",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q5_tissue_pqtl_muscle, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q5_tissue_pqtl_muscle.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:e6c50869c33dc2cbc82cec31ba5aa3e06fe1ad83c5d2b4ed2c010b2e41d71d7b"
+    },
+    {
+      "name": "response_control_abstract",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query control_abstract, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_control_abstract.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:1a343390b3bab37f74e9c35dbde4842b3f2537f07c4dc792c1b721655faf2916"
+    },
+    {
+      "name": "response_q6_gtex_proteome",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q6_gtex_proteome, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q6_gtex_proteome.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:0d4c7226b11e4f826dcb79202d3e6b2f0fd5a995561f2883d363c98b08da0f89"
+    },
+    {
+      "name": "response_q7_sar_human_protein",
+      "type": "Content",
+      "groundable": false,
+      "description": "Europe PMC response for query q7_sar_human_protein, as received. Stored outside the Artifact.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/survey/epmc_q7_sar_human_protein.json",
+      "access_method": "python3 pulls/survey/epmc.py reruns every query in pulls/survey/queries.json; results change as the index grows.",
+      "content_digest": "sha256:2a85a7c2b82e45865083c1b7a1013348b0764709faa6818be176bc5a214198ae"
+    },
+    {
+      "name": "supp_assum_2022",
+      "type": "Content",
+      "groundable": false,
+      "description": "Supplementary workbook as downloaded 2026-12-18. Stored outside the Artifact and not redistributed.",
+      "addressing_method": "The whole file.",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8782899.1/41467_2022_27953_MOESM4_ESM.xlsx",
+      "access_method": "https://pmc-oa-opendata.s3.amazonaws.com/ under the article's PMC identifier.",
+      "content_digest": "sha256:3ac2d6c34b97cc6df1c8ac8c9a6151b8e17580f6ff58b34636b8d5f934430ce3"
+    },
+    {
+      "name": "supp_starnet_2026",
+      "type": "Content",
+      "groundable": false,
+      "description": "Supplementary workbook as downloaded 2026-12-18. Stored outside the Artifact and not redistributed.",
+      "addressing_method": "The whole file.",
+      "location": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824914.1/mmc1.xlsx",
+      "access_method": "https://pmc-oa-opendata.s3.amazonaws.com/ under the article's PMC identifier.",
+      "content_digest": "sha256:d798466039bbd0f652c9a3e2358b4b60d13be72f09d97b786659e8e6a8f7339c"
+    }
+  ],
+  "relationships": []
+}

@@ -1,0 +1,128 @@
+{
+  "artifact": {
+    "name": "claude_arg_srl_rate_hcm_v1",
+    "type": "Argument",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "primary_claim": "C0",
+    "title": "Whether the heart-rate and cardiomyopathy signals at SRL are attributable to the frameshift",
+    "purpose": "The conjecture page lists heart rate and hypertrophic cardiomyopathy among the allele's associations. This Argument asks whether public fine-mapping lets them be attributed to the frameshift. It justifies the alternative edge of the Model.",
+    "verdict": "What the page states, that linked variants are associated with heart rate and, in a multi-trait analysis only, with hypertrophic cardiomyopathy, stands. Specific attribution to the frameshift site is not supported by public fine-mapping: in all four signals the site is in the credible set but near the bottom of it (posterior 0.010-0.041), with 82-95% of the probability on variants 1.5-13 kb downstream that no splicing credible set contains. This weakens attribution; it does not show a second, distinct causal signal. The four signals colocalise with the exon QTLs, the credible sets overlap, they come from different fine-mapping methods, and the boundary between an exon cluster and a downstream cluster is the builder's choice.",
+    "rationale": "Two readings fit. (a) One causal variant, the frameshift site, with fine-mapping misled by imputation quality of an indel in a guanine run, which would lower its test statistic relative to well-imputed neighbours. (b) A second, linked functional variant downstream that acts on heart rate by another route. Three of the four sets come from SuSiE-inf on summary statistics, which unlike PICS can rank variants by their own association; that they agree on the downstream cluster is the main reason not to accept (a) by default. Conditional analysis in individual-level data with a directly genotyped indel would decide it."
+  },
+  "objects": [
+    {
+      "name": "C0",
+      "type": "Claim",
+      "statement": "The heart-rate, pulse-rate and hypertrophic-cardiomyopathy associations at SRL cannot be attributed to the frameshift site on current public fine-mapping.",
+      "scope": "Open Targets 26.09 credible sets for mean and maximum heart rate (Verma et al. 2024), pulse rate (Karczewski et al. 2025) and HCM by MTAG (Tadros et al. 2025)."
+    },
+    {
+      "name": "C1",
+      "type": "Claim",
+      "statement": "In each of the four signals most posterior probability lies downstream of the exon and little on the frameshift site.",
+      "scope": "As above. \"Downstream\" means chr16:4,208,105-4,225,000, a boundary chosen by the builder in the locus Analysis; no robustness check on the boundary and no conditional analysis was done."
+    },
+    {
+      "name": "C2",
+      "type": "Claim",
+      "statement": "The four signals are nevertheless linked to the long-form-exon haplotype.",
+      "scope": "COLOC, one causal variant assumed."
+    },
+    {
+      "name": "G1",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=6a588fe3d0e3b2bc883d8f115e5d8672",
+      "rationale": "Maximum heart rate: the row gives the frameshift site's posterior probability and rank and the mass in each cluster.",
+      "criterion": "A frameshift posterior above its neighbours', or most mass in the exon cluster, would count against the Claim."
+    },
+    {
+      "name": "G2",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=9fe3a37ca22d7cffb5a34a4f1be4c444",
+      "rationale": "Mean heart rate: the row gives the frameshift site's posterior probability and rank and the mass in each cluster."
+    },
+    {
+      "name": "G3",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=ccedb0cda8c112f0239438150fdcd429",
+      "rationale": "Pulse rate: the row gives the frameshift site's posterior probability and rank and the mass in each cluster."
+    },
+    {
+      "name": "G4",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=f6803e60eaa0310b9adab093050cf1ba",
+      "rationale": "Hypertrophic cardiomyopathy (MTAG): the row gives the frameshift site's posterior probability and rank and the mass in each cluster."
+    },
+    {
+      "name": "G5",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.coloc#coloc.row=9fe3a37ca22d7cffb5a34a4f1be4c444:16c52d8911df92f9d93dd85747ee8810&col=h4",
+      "rationale": "Mean heart rate against the left-ventricle exon QTL: h4 = 0.974. (The same row holds clpp = 0.035, the posterior for a single shared variant; this address points at h4 only.)"
+    },
+    {
+      "name": "G6",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.coloc#coloc.row=f6803e60eaa0310b9adab093050cf1ba:16c52d8911df92f9d93dd85747ee8810&col=h4",
+      "rationale": "HCM against the same QTL: h4 = 0.890."
+    },
+    {
+      "name": "A1",
+      "type": "Assumption",
+      "rationale": "Premise: the indel rs58255304 was imputed and tested as well as the surrounding SNVs in these GWAS. Not checked; imputation quality for the variant in each study was not obtained. If it was poorly imputed, C1 overstates the case against the frameshift."
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C1"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G4"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G6"
+    },
+    {
+      "rel": "assumes",
+      "source": "C0",
+      "target": "A1"
+    }
+  ]
+}

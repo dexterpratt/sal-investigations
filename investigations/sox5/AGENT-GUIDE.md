@@ -1,0 +1,10 @@
+# SOX5 · one comparison across two collections
+
+Can the viability results in Ghosh et al. Figure 2A–B establish a mechanism involving homologous recombination? This is a short exercise, not the full SOX5 investigation.
+
+1. Open [the publication excerpts](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/ghosh.json). Compare the assay and result. Record your own answer and what would change it.
+2. Read [the extracted Argument](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/response.json). Identify what the extraction left out. Use the [library Manifest](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/manifest.json) for local names.
+3. Open [assessment.json](assessment.json). Follow its two Grounds via the Reference locations. Explain whether they are independent evidence. Compare your answer to the investigator's verdict and report any disagreement.
+4. State whether you inspected [the original figure](https://doi.org/10.1038/s41419-025-07660-7). The excerpt alone cannot verify the plot. See the [Manifest](manifest.json) for this investigation.
+
+Prepared by Codex. This working draft has not undergone expert review.

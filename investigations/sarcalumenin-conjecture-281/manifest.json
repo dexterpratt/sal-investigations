@@ -1,0 +1,175 @@
+{
+  "artifact": {
+    "name": "manifest",
+    "type": "Manifest",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "groundable": false,
+    "profiles": [],
+    "title": "Investigation: conjecture 281 (sarcalumenin) tested against public data",
+    "description": "Data, analyses, Arguments, a pathway Model and an assessment bearing on Claude Conjectures 281. Sources are cited from the SAX library."
+  },
+  "objects": [
+    {
+      "name": "claude",
+      "type": "Publisher",
+      "title": "Claude Fable 5.2, thesis session (Anthropic model; operated for Dexter Pratt)"
+    },
+    {
+      "name": "claude_analysis_srl_locus_v1",
+      "type": "Member",
+      "target_name": "claude_analysis_srl_locus_v1",
+      "locations": [
+        "claude_analysis_srl_locus_v1.json"
+      ],
+      "digest": "sha256:482a91dfa266d9d20fa26444ade25ea90ef58659a720434eea1d6a4152fbd878"
+    },
+    {
+      "name": "claude_analysis_survey_srl_protein_v1",
+      "type": "Member",
+      "target_name": "claude_analysis_survey_srl_protein_v1",
+      "locations": [
+        "claude_analysis_survey_srl_protein_v1.json"
+      ],
+      "digest": "sha256:a9355fa1eed1e45cfeb3a7ad8c306e580d0615250f6de5382a9f85248cc56850"
+    },
+    {
+      "name": "claude_arg_conjecture_281_assessment_v1",
+      "type": "Member",
+      "target_name": "claude_arg_conjecture_281_assessment_v1",
+      "locations": [
+        "claude_arg_conjecture_281_assessment_v1.json"
+      ],
+      "digest": "sha256:22b967d5d4b965874739101a802e8243185d3769dcacf40f830be42167263466"
+    },
+    {
+      "name": "claude_arg_srl_function_v1",
+      "type": "Member",
+      "target_name": "claude_arg_srl_function_v1",
+      "locations": [
+        "claude_arg_srl_function_v1.json"
+      ],
+      "digest": "sha256:e51b95bf52fbd5998c85ce912a5ee73de8fb06177e84dc67c41093e7d3b1ba5b"
+    },
+    {
+      "name": "claude_arg_srl_protein_v1",
+      "type": "Member",
+      "target_name": "claude_arg_srl_protein_v1",
+      "locations": [
+        "claude_arg_srl_protein_v1.json"
+      ],
+      "digest": "sha256:e12f53f264bf4a6d2311a9d664f5840df6a7949e5d75180aea9c8eddbaf16c0b"
+    },
+    {
+      "name": "claude_arg_srl_qrs_v1",
+      "type": "Member",
+      "target_name": "claude_arg_srl_qrs_v1",
+      "locations": [
+        "claude_arg_srl_qrs_v1.json"
+      ],
+      "digest": "sha256:467feef791fa5e4f2c98d591f4e20a6425c9872731e44da8688daea32f71fda3"
+    },
+    {
+      "name": "claude_arg_srl_rate_hcm_v1",
+      "type": "Member",
+      "target_name": "claude_arg_srl_rate_hcm_v1",
+      "locations": [
+        "claude_arg_srl_rate_hcm_v1.json"
+      ],
+      "digest": "sha256:823405b936e618dff0bc0c0879b5328dce3851af6291e6b7515e079983c5b6cc"
+    },
+    {
+      "name": "claude_arg_srl_splicing_variant_v1",
+      "type": "Member",
+      "target_name": "claude_arg_srl_splicing_variant_v1",
+      "locations": [
+        "claude_arg_srl_splicing_variant_v1.json"
+      ],
+      "digest": "sha256:d44d13d8fdbc733d6ba76b671dba31d8ece50c2363212e82d7696adaa51cf193"
+    },
+    {
+      "name": "claude_data_1kg_srl_haplotypes_v1",
+      "type": "Member",
+      "target_name": "claude_data_1kg_srl_haplotypes_v1",
+      "locations": [
+        "claude_data_1kg_srl_haplotypes_v1.json"
+      ],
+      "digest": "sha256:cb73e1fcc6c684226b4e6a8cc48d48668953767c253163e721abbaf69088003d"
+    },
+    {
+      "name": "claude_data_assum2022_srl_protein_v1",
+      "type": "Member",
+      "target_name": "claude_data_assum2022_srl_protein_v1",
+      "locations": [
+        "claude_data_assum2022_srl_protein_v1.json"
+      ],
+      "digest": "sha256:244d5125870732298e76a6cfd26b6f86f4222eb71cc5174fb8a06a72b2f0448d"
+    },
+    {
+      "name": "claude_data_gnomad_rs58255304_v1",
+      "type": "Member",
+      "target_name": "claude_data_gnomad_rs58255304_v1",
+      "locations": [
+        "claude_data_gnomad_rs58255304_v1.json"
+      ],
+      "digest": "sha256:7160ece64b5a923d7a8777360bb46926598e722d9fc1da587a3b6f6487ee2b42"
+    },
+    {
+      "name": "claude_data_ot_credible_sets_srl_v1",
+      "type": "Member",
+      "target_name": "claude_data_ot_credible_sets_srl_v1",
+      "locations": [
+        "claude_data_ot_credible_sets_srl_v1.json"
+      ],
+      "digest": "sha256:4d0381075c585a277756c51444f6481c0c2934034413af2cb1c6465d1668ce57"
+    },
+    {
+      "name": "claude_data_ot_signals_rs58255304_v1",
+      "type": "Member",
+      "target_name": "claude_data_ot_signals_rs58255304_v1",
+      "locations": [
+        "claude_data_ot_signals_rs58255304_v1.json"
+      ],
+      "digest": "sha256:7d80ace5bc32d2b9e56037c0dd09a878e978c48133e0acf09a43915b21e311cb"
+    },
+    {
+      "name": "claude_data_ot_target_srl_v1",
+      "type": "Member",
+      "target_name": "claude_data_ot_target_srl_v1",
+      "locations": [
+        "claude_data_ot_target_srl_v1.json"
+      ],
+      "digest": "sha256:eaca3074c7808de833234c1143ddd156c13afcf8adf76a4f87ee42aab720d1c0"
+    },
+    {
+      "name": "claude_data_srl_locus_summary_v1",
+      "type": "Member",
+      "target_name": "claude_data_srl_locus_summary_v1",
+      "locations": [
+        "claude_data_srl_locus_summary_v1.json"
+      ],
+      "digest": "sha256:e2c3a5f510b16c12509fc9f8076a51f6c9e9de14333ef98471d47b2649b3180b"
+    },
+    {
+      "name": "claude_data_survey_srl_protein_v1",
+      "type": "Member",
+      "target_name": "claude_data_survey_srl_protein_v1",
+      "locations": [
+        "claude_data_survey_srl_protein_v1.json"
+      ],
+      "digest": "sha256:5dbc0588cd13af3c65febdda651ea2c23a2a96891b90dfacbfe5e2da76ae6012"
+    },
+    {
+      "name": "claude_model_srl_pathway_v1",
+      "type": "Member",
+      "target_name": "claude_model_srl_pathway_v1",
+      "locations": [
+        "claude_model_srl_pathway_v1.json"
+      ],
+      "digest": "sha256:8f9ac44ad0f96e806790131c076d0b3a121665e169858be6a1d7037af3651f44"
+    }
+  ],
+  "relationships": []
+}

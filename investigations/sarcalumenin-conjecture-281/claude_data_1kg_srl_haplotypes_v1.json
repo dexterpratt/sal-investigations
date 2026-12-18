@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "name": "claude_data_1kg_srl_haplotypes_v1",
+    "type": "Data",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "title": "Phased haplotype counts between the SRL frameshift site and three linked variants, 1000 Genomes",
+    "description": "For each linked variant and each superpopulation group, the number of phased haplotypes carrying each combination of allele at rs58255304 (frameshifted reference TC, or frame-restoring deletion T) and allele at the linked variant. Answers which alleles travel together.",
+    "authors": [
+      "1000 Genomes Project Consortium; New York Genome Center (30x phased panel, Byrska-Bishop et al. 2022)"
+    ],
+    "import_method": "Read by claude on 2026-12-18 with pulls/ld1kg/phase.py from the phased panel of 3,202 samples (chr16 file, URL in `location` of file_region), using its tabix index to fetch only the compressed blocks covering chr16:4,206,700-4,208,600 (GRCh38). The lines of that region, genotypes included, are kept as pulls/ld1kg/region.vcf. Groups are the superpopulation column of the project sample table. The panel includes related samples (602 trios); counts are of all haplotypes, not of unrelated ones. Phasing is statistical. r2 computed here from the counts.",
+    "haplotypes": "pair,rs_id,position_grch38,other_allele,alt_allele,group,haplotypes,frameshift_ref_with_other,deletion_with_alt,frameshift_ref_with_alt,deletion_with_other,share_of_deletion_haplotypes_with_alt,share_of_ref_haplotypes_with_other,r2\nrs889807_ALL,rs889807,chr16:4208172,T,C,ALL,6404,2990,2719,186,509,0.8423,0.9414,0.6196\nrs889807_EUR,rs889807,chr16:4208172,T,C,EUR,1266,605,617,36,8,0.9872,0.9438,0.8676\nrs889807_AFR,rs889807,chr16:4208172,T,C,AFR,1786,360,942,22,462,0.6709,0.9424,0.2546\nrs889807_EAS,rs889807,chr16:4208172,T,C,EAS,1170,795,366,2,7,0.9812,0.9975,0.9649\nrs889807_SAS,rs889807,chr16:4208172,T,C,SAS,1202,713,443,31,15,0.9672,0.9583,0.8460\nrs889807_AMR,rs889807,chr16:4208172,T,C,AMR,980,517,351,95,17,0.9538,0.8448,0.6031\nrs889805_ALL,rs889805,chr16:4208512,T,C,ALL,6404,3001,2964,175,264,0.9182,0.9449,0.7452\nrs889805_EUR,rs889805,chr16:4208512,T,C,EUR,1266,603,622,38,3,0.9952,0.9407,0.8774\nrs889805_AFR,rs889805,chr16:4208512,T,C,AFR,1786,370,1201,12,203,0.8554,0.9686,0.5239\nrs889805_EAS,rs889805,chr16:4208512,T,C,EAS,1170,796,339,1,34,0.9088,0.9987,0.8677\nrs889805_SAS,rs889805,chr16:4208512,T,C,SAS,1202,712,443,32,15,0.9672,0.9570,0.8429\nrs889805_AMR,rs889805,chr16:4208512,T,C,AMR,980,520,359,92,9,0.9755,0.8497,0.6428\nrs9924822_ALL,rs9924822,chr16:4207285,T,C,ALL,6404,3175,3224,1,4,0.9988,0.9997,0.9969\nrs9924822_EUR,rs9924822,chr16:4207285,T,C,EUR,1266,641,622,0,3,0.9952,1.0000,0.9906\nrs9924822_AFR,rs9924822,chr16:4207285,T,C,AFR,1786,382,1404,0,0,1.0000,1.0000,1.0000\nrs9924822_EAS,rs9924822,chr16:4207285,T,C,EAS,1170,796,373,1,0,1.0000,0.9987,0.9961\nrs9924822_SAS,rs9924822,chr16:4207285,T,C,SAS,1202,744,457,0,1,0.9978,1.0000,0.9965\nrs9924822_AMR,rs9924822,chr16:4207285,T,C,AMR,980,612,368,0,0,1.0000,1.0000,1.0000\n"
+  },
+  "objects": [
+    {
+      "name": "haplotypes",
+      "type": "Content",
+      "groundable": true,
+      "description": "One row per linked variant and group.",
+      "addressing_method": "Held as CSV in the `haplotypes` property. row=<pair>&col=<column name> addresses one value; row=<pair> alone addresses a row."
+    },
+    {
+      "name": "file_region",
+      "type": "Content",
+      "groundable": false,
+      "description": "The VCF lines of the region as read.",
+      "addressing_method": "The whole file.",
+      "location": "pulls/ld1kg/region.vcf",
+      "access_method": "Source: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr16.filtered.SNV_INDEL_SV_phased_panel.vcf.gz",
+      "content_digest": "sha256:ddccc53bae691a421ef7276fdfcbe1e057ae77a861349c1580670a30187c1c72"
+    }
+  ],
+  "relationships": []
+}

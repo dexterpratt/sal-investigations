@@ -1,0 +1,189 @@
+{
+  "artifact": {
+    "name": "claude_arg_srl_qrs_v1",
+    "type": "Argument",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "primary_claim": "C0",
+    "title": "Whether the QRS-duration association at SRL is the long-form-exon effect",
+    "purpose": "The conjecture offers the QRS association as the cardiac consequence of the long-form deficit. This Argument tests whether the QRS signal and the splicing signal are one signal. It justifies the QRS edge of the Model.",
+    "verdict": "Three questions, three answers. Association of the locus with QRS duration: supported. One signal shared with long-form exon use: credible (probability of a shared causal variant 0.995-0.997), conditional on one causal variant per trait. Mediation by long-form protein: unresolved; colocalisation cannot tell an effect through the exon from a parallel effect of the same variant, and nothing here connects sarcalumenin to ventricular activation. Fine-mapping of QRS alone does not single out the frameshift site (posterior 0.24), which answers a different question from colocalisation and does not contradict it.",
+    "rationale": "Colocalisation and the lead variant agree. Against: the QRS credible set was built by PICS, which spreads probability by linkage to the lead variant and cannot use the association statistics of the other variants, so 0.24 mostly restates that the frameshift site was the lead. The direction is as the page states: the deletion allele raises exon use and lengthens QRS. If the single-causal-variant Assumption fails, a high colocalisation probability would no longer distinguish one shared variant from two linked ones. On direction: the conjecture page cites the knockout mouse for calcium transients only and predicts nothing about QRS. The same paper reports a QRS about 19% longer in mice lacking both forms. If one adds the premise that the reference allele is a partial loss of sarcalumenin function, a monotone reading predicts a longer QRS on the reference allele; the human association is the other way. That is a test of the added premise, not of the page. The perturbations differ (both forms absent, against a changed mix with a shortened protein), as do the species. The effect size, about a fifth of a millisecond per allele, bears on importance and not on whether the signal is identified."
+  },
+  "objects": [
+    {
+      "name": "C0",
+      "type": "Claim",
+      "statement": "The association of the SRL locus with QRS duration and the allele's effect on long-form exon use share one causal variant.",
+      "scope": "European-ancestry GWAS of QRS duration (Young et al. 2022, n = 212,199 as reported by Open Targets); GTEx v10 QTLs. Says nothing about mechanism beyond a shared variant."
+    },
+    {
+      "name": "C1",
+      "type": "Claim",
+      "statement": "The QRS signal colocalises with all five long-form-exon QTL signals.",
+      "scope": "Open Targets 26.09 colocalisation (COLOC), one causal variant assumed per trait."
+    },
+    {
+      "name": "C2",
+      "type": "Claim",
+      "statement": "Fine-mapping of the QRS signal alone does not single out the frameshift site.",
+      "scope": "PICS credible set of 18 variants."
+    },
+    {
+      "name": "C3",
+      "type": "Claim",
+      "statement": "Read as a partial loss of sarcalumenin function, the reference allele would be expected to lengthen QRS as complete loss does in the mouse; the human association is in the opposite direction, so that reading is not supported.",
+      "scope": "Human: per-allele association in European-ancestry adults. Mouse: whole-gene knockout, both forms absent, 5 wild-type and 6 mutant animals under anaesthesia. Not the same perturbation. The partial-loss reading is a premise added by the builder; the conjecture page does not make it."
+    },
+    {
+      "name": "G1",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.coloc#coloc.row=f686a54c436cd4bbfdf8ebb27908f440:bde30e4e37907f30878062dc4fb340e5&col=h4",
+      "rationale": "QRS against the one-variant skeletal-muscle splicing QTL: h4 = 0.997.",
+      "criterion": "An h4 well below 0.8, or a high h3 (two distinct variants), would count against a shared variant."
+    },
+    {
+      "name": "G2",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.coloc#coloc.row=f686a54c436cd4bbfdf8ebb27908f440:16c52d8911df92f9d93dd85747ee8810&col=h4",
+      "rationale": "QRS against the left-ventricle exon QTL, the tissue that matters for QRS: h4 = 0.996, matching the page's 0.996."
+    },
+    {
+      "name": "G3",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=f686a54c436cd4bbfdf8ebb27908f440&col=pip_frameshift",
+      "rationale": "The frameshift site is the lead variant but holds only 0.240 of the posterior probability."
+    },
+    {
+      "name": "G4",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=f686a54c436cd4bbfdf8ebb27908f440&col=pip_mass_downstream_cluster",
+      "rationale": "0.35 of the probability lies on variants beyond the exon, which never appear in a splicing credible set."
+    },
+    {
+      "name": "G5",
+      "type": "Ground",
+      "citation": "@claude_arg_srl_splicing_variant_v1.verdict",
+      "rationale": "The splicing effect itself is attributed to the frameshift site or rs9924822; the QRS signal inherits that two-candidate ambiguity."
+    },
+    {
+      "name": "G6",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_15569689_v1.C14",
+      "rationale": "Yoshida et al. 2005, Table II: QRS 22.3 ms in sarcalumenin-deficient mice against 18.8 ms in wild type (p < 0.01), not restored by isoproterenol; heart rate and PQ interval unchanged."
+    },
+    {
+      "name": "G7",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.coloc#coloc.row=f686a54c436cd4bbfdf8ebb27908f440:16c52d8911df92f9d93dd85747ee8810&col=beta_sign",
+      "rationale": "Sign of the human effect: the allele that raises long-form exon use raises QRS duration (sign +1), so the reference allele, with less long-form mRNA, shortens it."
+    },
+    {
+      "name": "G8",
+      "type": "Ground",
+      "citation": "@claude_arg_conjecture_281_cardiac_v1.C1",
+      "rationale": "The page states the same direction: QRS is shorter per copy of the reference allele."
+    },
+    {
+      "name": "A1",
+      "type": "Assumption",
+      "rationale": "Premise: that the reference allele amounts to a partial loss of sarcalumenin function. If the shortened 857-residue protein or the altered ratio of forms acts differently from simple loss, the mouse knockout predicts nothing about direction."
+    },
+    {
+      "name": "A2",
+      "type": "Assumption",
+      "rationale": "Premise: one causal variant per trait in the region, as COLOC assumes. The heart-rate signals at the same locus favour different variants (see the heart-rate Argument), which is a reason to doubt it here."
+    },
+    {
+      "name": "claude_arg_conjecture_281_cardiac_v1",
+      "type": "Reference",
+      "target_name": "claude_arg_conjecture_281_cardiac_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_cardiac_v1.json"
+      ],
+      "digest": "sha256:836a8fe36501949954a9be9c631dbd9fdd38acd7756c7b91777db11cbecbdc66"
+    },
+    {
+      "name": "opus_arg_pmid_15569689_v1",
+      "type": "Reference",
+      "target_name": "opus_arg_pmid_15569689_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/opus_arg_pmid_15569689_v1.json"
+      ],
+      "digest": "sha256:ace002910c1179e7e0d22f897e4930e8d11df804a680d9834d23f192e893d2f9"
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C1"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C2"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G4"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C0",
+      "target": "G5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G6"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G7"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G8"
+    },
+    {
+      "rel": "assumes",
+      "source": "C3",
+      "target": "A1"
+    },
+    {
+      "rel": "assumes",
+      "source": "C1",
+      "target": "A2"
+    }
+  ]
+}

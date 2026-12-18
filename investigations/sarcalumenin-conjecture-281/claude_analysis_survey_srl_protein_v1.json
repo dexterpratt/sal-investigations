@@ -1,0 +1,19 @@
+{
+  "artifact": {
+    "name": "claude_analysis_survey_srl_protein_v1",
+    "type": "Analysis",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "groundable": false,
+    "title": "Search for reports of sarcalumenin protein in human muscle by SRL genotype",
+    "description": "A recorded literature and dataset search, made so that a claim of absence can cite what was searched and how.",
+    "procedure": "Performed by claude (Claude Fable 5.2) on 2026-12-18. (1) Nine queries, given in full in the `queries` table of the output and in pulls/survey/queries.json, were sent to the Europe PMC search service, which covers PubMed abstracts and the full text of open-access articles; up to 200 results each; every response is saved unchanged. (2) Criterion: A hit qualifies if it reports the amount of sarcalumenin protein, of any form, in human heart or skeletal muscle in relation to genotype at the SRL locus (rs58255304, rs9924822 or any other cis variant). (3) Screening: every hit of the four search queries was screened by title only, by claude; abstracts were not read. (4) Two control queries were run to see whether the search can find known items. One failed, and the failure is informative: a paper that reports this very frameshift names the gene only in a supplementary table, so text search cannot see results reported at that level. (5) Because of that, three further queries looked for studies that measured proteins by genotype in human heart or skeletal muscle, whose supplementary tables could hold a result for sarcalumenin. (6) Six papers were read in full text through the PubMed connector (PubMed Central) and searched for the gene by name and symbol; a seventh is known only from a citing sentence. (7) On the instruction of Dexter Pratt the supplementary workbooks of two tissue protein-QTL studies were downloaded from the PubMed Central open-data store and every sheet searched for the gene by symbol, name, Ensembl and UniProt identifier, with a script reading the workbook XML. Not done: no other supplementary file was opened, including the Zenodo deposit of the atrial study and the five-tissue study of Fang et al.; PRIDE, the GTEx portal, bioRxiv full text, dbGaP and the pQTL portals were not searched; no query in a language other than English; no citation chasing. Europe PMC's own full-text retrieval service was failing on the day.",
+    "inputs": [],
+    "verification_inputs": []
+  },
+  "objects": [],
+  "relationships": []
+}

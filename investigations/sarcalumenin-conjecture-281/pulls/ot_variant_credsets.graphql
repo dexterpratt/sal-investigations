@@ -1,0 +1,21 @@
+query V($id: String!) {
+  meta { apiVersion { x y z } dataVersion { year month iteration } }
+  variant(variantId: $id) {
+    id rsIds referenceAllele alternateAllele hgvsId
+    mostSevereConsequence { id label }
+    alleleFrequencies { populationName alleleFrequency }
+    credibleSets(page: {index: 0, size: 500}, studyTypes: [gwas, eqtl, sqtl, pqtl, tuqtl, sceqtl, scsqtl, sctuqtl, scpqtl]) {
+      count
+      rows {
+        studyLocusId studyId studyType region
+        pValueMantissa pValueExponent beta standardError effectAlleleFrequencyFromSource sampleSize
+        finemappingMethod confidence purityMinR2 credibleSetIndex qtlGeneId
+        variant { id rsIds }
+        study { id projectId traitFromSource nSamples pubmedId publicationFirstAuthor publicationDate condition
+                target { approvedSymbol } biosample { biosampleName } }
+        locus(variantIds: [$id]) { count rows { posteriorProbability is95CredibleSet pValueMantissa pValueExponent beta r2Overall } }
+        l2GPredictions(page: {index: 0, size: 3}) { rows { score target { approvedSymbol } } }
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "artifact": {
+    "name": "claude_arg_srl_function_v1",
+    "type": "Argument",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "primary_claim": "C0",
+    "title": "What sarcalumenin does for calcium handling, and whether that transfers to the long form",
+    "purpose": "The cardiac extension of the conjecture rests on mouse work. This Argument states what three mouse studies establish and where they stop short of the conjecture. It justifies the SERCA2a edges of the Model.",
+    "verdict": "Supported for the whole gene in mouse; not shown for the long form in human. Three studies from overlapping groups agree that loss of sarcalumenin weakens sarcoplasmic-reticulum calcium uptake and destabilises SERCA2a, with cardiac failure appearing under pressure overload or endurance training. None separates the long glycoprotein from the 53 kDa short form: the knockout removes both.",
+    "rationale": "All three mouse papers were read in full (Shimura et al. 2008 is held in the library as its abstract and short quoted passages only). Neither later paper mentions isoforms or shows which form its antibody detects, and neither reports an electrocardiogram; sedentary knockout hearts already have less SERCA2a (74% of wild type in Jiao et al.). In the knockout the promoter and first coding exon are replaced and an immunoblot shows neither form in mutant muscle. At baseline the knockout heart is mildly impaired (fractional shortening 30.6% against 33.9%) with a longer QRS and unchanged heart rate. The studies share one knockout line and partly one laboratory, so they are not three independent confirmations (ARG-9). Open Targets' mouse phenotype list agrees but derives from the same line. The step the conjecture needs, that a partial deficit of the long form alone in a human reproduces a whole-gene mouse knockout in kind, is an extrapolation in dose, isoform and species."
+  },
+  "objects": [
+    {
+      "name": "C0",
+      "type": "Claim",
+      "statement": "Sarcalumenin supports sarcoplasmic-reticulum calcium uptake by stabilising SERCA2a, and its loss impairs cardiac function chiefly under sustained load.",
+      "scope": "Mouse, whole-gene knockout; HEK293T co-expression. All three studies read in full."
+    },
+    {
+      "name": "C1",
+      "type": "Claim",
+      "statement": "Loss of sarcalumenin weakens SR calcium uptake and slows relaxation without abolishing basic muscle function.",
+      "scope": "Sarcalumenin-deficient mice; skeletal and cardiac muscle."
+    },
+    {
+      "name": "C2",
+      "type": "Claim",
+      "statement": "Sarcalumenin binds SERCA2a and prolongs its half-life; under pressure overload or endurance training knockout hearts lose SERCA2a protein and fail.",
+      "scope": "Mouse knockout; HEK293T cells."
+    },
+    {
+      "name": "G1",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_15569689_v1.C0",
+      "rationale": "Yoshida et al. 2005, the authors' primary Claim with its scope: important for SR calcium handling, not essential."
+    },
+    {
+      "name": "G2",
+      "type": "Ground",
+      "citation": "@claude_data_ot_target_srl_v1.mouse_phenotypes#mouse_phenotypes.row=abnormal cardiac muscle relaxation",
+      "rationale": "Curated mouse phenotype for Srl, consistent with slowed relaxation; not independent of the knockout line above."
+    },
+    {
+      "name": "G3",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_18006473_v1.C1",
+      "rationale": "Shimura et al. 2008: the interaction enhances SERCA2a stability and calcium sequestration."
+    },
+    {
+      "name": "G4",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_18006473_v1.C0",
+      "rationale": "Shimura et al. 2008, primary Claim: essential for preserving cardiac function under pressure overload."
+    },
+    {
+      "name": "G5",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_19502553_v1.C0",
+      "rationale": "Jiao et al. 2009, primary Claim: critical for cardiac function under endurance exercise."
+    },
+    {
+      "name": "C3",
+      "type": "Claim",
+      "statement": "The knockout removes both forms of sarcalumenin, so its phenotype cannot be assigned to the long form.",
+      "scope": "Mouse; immunoblot of hindlimb muscle. Absence in heart is not shown directly."
+    },
+    {
+      "name": "G6",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_15569689_v1.C1",
+      "rationale": "Yoshida et al. 2005: the targeted allele lacks the promoter and first coding exon, and neither the 160 kDa nor the 53 kDa form is detected in mutant muscle."
+    },
+    {
+      "name": "G7",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_15569689_v1.C14",
+      "rationale": "Baseline electrocardiography in the knockout: QRS longer, heart rate and PQ interval unchanged."
+    },
+    {
+      "name": "G8",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_18006473_v1.C8",
+      "rationale": "The half-life result itself: 2.8 against 4.6 days in HEK-293T cells, three replicates, no test reported."
+    },
+    {
+      "name": "G9",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_18006473_v1.C6",
+      "rationale": "The binding result; the construct is called full-length mouse cDNA and the form is not named."
+    },
+    {
+      "name": "A1",
+      "type": "Assumption",
+      "rationale": "Premise: the cell experiments bear on the long form. Neither Shimura et al. 2008 nor Jiao et al. 2009 says which form of sarcalumenin its construct expresses or its antibody detects, so whether the SERCA2a-stabilising activity belongs to the long form, the short form or both is not known from these papers."
+    },
+    {
+      "name": "G10",
+      "type": "Ground",
+      "citation": "@opus_arg_pmid_19502553_v1.C1",
+      "rationale": "Jiao et al. 2009 used the same knockout line and detect no sarcalumenin in knockout left ventricle; the blot does not distinguish forms."
+    },
+    {
+      "name": "opus_arg_pmid_15569689_v1",
+      "type": "Reference",
+      "target_name": "opus_arg_pmid_15569689_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/opus_arg_pmid_15569689_v1.json"
+      ],
+      "digest": "sha256:ace002910c1179e7e0d22f897e4930e8d11df804a680d9834d23f192e893d2f9"
+    },
+    {
+      "name": "opus_arg_pmid_18006473_v1",
+      "type": "Reference",
+      "target_name": "claude_arg_pmid_18006473_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-18006473/claude_arg_pmid_18006473_v1.json"
+      ],
+      "digest": "sha256:f7c73230ff2db5f88d4ae2b3e1b9cf822228dbfdd887317a3205e01a22ee07b0"
+    },
+    {
+      "name": "opus_arg_pmid_19502553_v1",
+      "type": "Reference",
+      "target_name": "opus_arg_pmid_19502553_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-19502553/opus_arg_pmid_19502553_v1.json"
+      ],
+      "digest": "sha256:e743d7fb0529852dbad96307dd27426ec18b5b97e55ea5ce9d003411ecd3d260"
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C1"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C2"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G4"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G6"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G7"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G8"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G9"
+    },
+    {
+      "rel": "assumes",
+      "source": "C0",
+      "target": "A1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C3",
+      "target": "G10"
+    }
+  ]
+}

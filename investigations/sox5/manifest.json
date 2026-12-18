@@ -1,0 +1,29 @@
+{
+  "artifact": {
+    "name": "manifest",
+    "specification_version": "SAL-0.1",
+    "published_by": "@codex",
+    "created": "2026-12-18T23:58:31Z",
+    "collection_id": "urn:uuid:97fe1ab3-4b1d-4686-90cd-0ea76f441ed9",
+    "type": "Manifest",
+    "profiles": [],
+    "groundable": false
+  },
+  "objects": [
+    {
+      "name": "codex",
+      "type": "Publisher",
+      "title": "Codex · thesis session"
+    },
+    {
+      "type": "Member",
+      "name": "assessment",
+      "target_name": "assessment",
+      "locations": [
+        "assessment.json"
+      ],
+      "digest": "sha256:4a78c1b5dc0c1049e132d367b2dc9e999bbd1edfc00c4936ca765a83396f1fa2"
+    }
+  ],
+  "relationships": []
+}

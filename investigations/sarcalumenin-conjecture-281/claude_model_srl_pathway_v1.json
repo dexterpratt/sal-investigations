@@ -1,0 +1,42 @@
+{
+  "artifact": {
+    "name": "claude_model_srl_pathway_v1",
+    "type": "Model",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "title": "Task model: from the SRL frameshift to cardiac traits",
+    "description": "A small causal network in which conjecture 281 is embedded, built to organise the test of the conjecture. Held as CX2 in `network`.",
+    "modeling_choices": "Built by hand by claude for one purpose: to lay out the steps the conjecture needs and the alternatives that compete with them. (1) Boundary: only the SRL locus and the SERCA2a route named on the conjecture page; phospholamban, ryanodine receptor, calsequestrin and other calcium-handling proteins are left out although the mouse studies mention them. (2) The linked variants are collapsed into three nodes by position, following the clusters of the locus Analysis; a peer could have kept every variant. (3) Every edge carries a `status` that is the verdict of its justifying Argument in one or two words; this makes the Model a record of judgments, not a neutral pathway. (4) Edges whose evidence is association only are labelled as such and not given a causal direction beyond variant-to-trait. (5) Association and causal attribution are kept on separate edges (9 and 10). A plasma ITGB6 signal that colocalises with exon use was in the first version as an edge with no justifying Argument; it was removed on review (MOD-8) and is listed in RESULTS.md as an unexamined lead. (7) The Model drops the qualifications its Arguments carry; read an edge with its Argument. (6) Mouse and human evidence are mixed in one graph; the species is in each edge note.",
+    "justifying_arguments": [
+      "@claude_arg_srl_function_v1",
+      "@claude_arg_srl_protein_v1",
+      "@claude_arg_srl_qrs_v1",
+      "@claude_arg_srl_rate_hcm_v1",
+      "@claude_arg_srl_splicing_variant_v1"
+    ],
+    "network": "[{\"CXVersion\": \"2.0\", \"hasFragments\": false}, {\"attributeDeclarations\": [{\"networkAttributes\": {\"name\": {\"d\": \"string\"}, \"description\": {\"d\": \"string\"}}, \"nodes\": {\"name\": {\"d\": \"string\"}, \"type\": {\"d\": \"string\"}}, \"edges\": {\"interaction\": {\"d\": \"string\"}, \"status\": {\"d\": \"string\"}, \"justified_by\": {\"d\": \"string\"}, \"note\": {\"d\": \"string\"}}}]}, {\"networkAttributes\": [{\"name\": \"SRL long-form frameshift: task model for conjecture 281\", \"description\": \"From variant to cardiac traits; each edge carries the judgment reached on it.\"}]}, {\"nodes\": [{\"id\": 1, \"v\": {\"name\": \"rs58255304 reference allele (TC)\", \"type\": \"variant\"}}, {\"id\": 2, \"v\": {\"name\": \"rs9924822 (linked missense marker)\", \"type\": \"variant\"}}, {\"id\": 3, \"v\": {\"name\": \"downstream linked variants (chr16:4.208-4.224 Mb)\", \"type\": \"variant group\"}}, {\"id\": 4, \"v\": {\"name\": \"SRL long-form exon use in mRNA\", \"type\": \"RNA\"}}, {\"id\": 5, \"v\": {\"name\": \"long-form sarcalumenin (932 aa) in muscle\", \"type\": \"protein\"}}, {\"id\": 6, \"v\": {\"name\": \"shortened long form (857 aa)\", \"type\": \"protein\"}}, {\"id\": 7, \"v\": {\"name\": \"SERCA2a protein stability\", \"type\": \"protein state\"}}, {\"id\": 8, \"v\": {\"name\": \"SR calcium uptake\", \"type\": \"process\"}}, {\"id\": 9, \"v\": {\"name\": \"cardiac function under sustained load\", \"type\": \"phenotype\"}}, {\"id\": 10, \"v\": {\"name\": \"QRS duration\", \"type\": \"trait\"}}, {\"id\": 11, \"v\": {\"name\": \"heart rate; hypertrophic cardiomyopathy\", \"type\": \"trait\"}}]}, {\"edges\": [{\"id\": 1, \"s\": 1, \"t\": 4, \"v\": {\"interaction\": \"decreases\", \"status\": \"favoured of two candidates\", \"justified_by\": \"@claude_arg_srl_splicing_variant_v1\", \"note\": \"the effect of the haplotype is supported; this site is favoured over rs9924822, strongly in skeletal muscle, less so in left ventricle\"}}, {\"id\": 2, \"s\": 2, \"t\": 4, \"v\": {\"interaction\": \"decreases\", \"status\": \"alternative\", \"justified_by\": \"@claude_arg_srl_splicing_variant_v1\", \"note\": \"cannot be excluded in left ventricle\"}}, {\"id\": 3, \"s\": 4, \"t\": 5, \"v\": {\"interaction\": \"increases\", \"status\": \"unresolved\", \"justified_by\": \"@claude_arg_srl_protein_v1\", \"note\": \"no form-specific tissue measurement by genotype; total protein in atrium shows no association passing 5% FDR\"}}, {\"id\": 4, \"s\": 1, \"t\": 6, \"v\": {\"interaction\": \"increases\", \"status\": \"unresolved\", \"justified_by\": \"@claude_arg_srl_protein_v1\", \"note\": \"predicted from mRNA; protein never observed\"}}, {\"id\": 5, \"s\": 5, \"t\": 7, \"v\": {\"interaction\": \"increases\", \"status\": \"extrapolated\", \"justified_by\": \"@claude_arg_srl_function_v1\", \"note\": \"shown for whole gene in mouse and HEK293T, not for the long form; the knockout removes both forms\"}}, {\"id\": 6, \"s\": 7, \"t\": 8, \"v\": {\"interaction\": \"increases\", \"status\": \"supported\", \"justified_by\": \"@claude_arg_srl_function_v1\", \"note\": \"mouse knockout of both forms; HEK-293T cells; form not identified\"}}, {\"id\": 7, \"s\": 8, \"t\": 9, \"v\": {\"interaction\": \"increases\", \"status\": \"supported\", \"justified_by\": \"@claude_arg_srl_function_v1\", \"note\": \"mouse knockout under pressure overload or training\"}}, {\"id\": 8, \"s\": 4, \"t\": 10, \"v\": {\"interaction\": \"shares a causal variant with\", \"status\": \"credible; mediation unresolved\", \"justified_by\": \"@claude_arg_srl_qrs_v1\", \"note\": \"association supported; shared signal credible given one causal variant per trait; an effect through the exon is not distinguished from a parallel effect. Deletion allele: more exon use, longer QRS, ~0.2 ms per allele\"}}, {\"id\": 9, \"s\": 3, \"t\": 11, \"v\": {\"interaction\": \"associated with\", \"status\": \"supported as association\", \"justified_by\": \"@claude_arg_srl_rate_hcm_v1\", \"note\": \"most fine-mapping weight is here; cluster boundary is the builder's; HCM by multi-trait analysis only\"}}, {\"id\": 10, \"s\": 1, \"t\": 11, \"v\": {\"interaction\": \"causes (attribution to this site)\", \"status\": \"not supported\", \"justified_by\": \"@claude_arg_srl_rate_hcm_v1\", \"note\": \"the site is associated, as part of the linked haplotype; attribution to it has posterior 0.01-0.04; a distinct second signal is not shown either\"}}]}, {\"status\": [{\"success\": true}]}]"
+  },
+  "objects": [
+    {
+      "name": "edges",
+      "type": "Content",
+      "groundable": true,
+      "description": "The edges of the CX2 network in `network`, each with interaction, status, note and a reference to the Argument that justifies it.",
+      "addressing_method": "edge=<id> addresses one edge by its CX2 id. The edge attribute `justified_by` carries the address of the justifying Argument (MOD-8); the distinct addresses are repeated in the Artifact property `justifying_arguments` (MOD-7)."
+    },
+    {
+      "name": "nodes",
+      "type": "Content",
+      "groundable": false,
+      "description": "The nodes of the CX2 network.",
+      "addressing_method": "node=<id>."
+    }
+  ],
+  "relationships": []
+}

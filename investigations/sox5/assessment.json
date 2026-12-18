@@ -1,0 +1,68 @@
+{
+  "artifact": {
+    "name": "assessment",
+    "specification_version": "SAL-0.1",
+    "published_by": "@codex",
+    "created": "2026-12-18T23:58:31Z",
+    "collection_id": "urn:uuid:97fe1ab3-4b1d-4686-90cd-0ea76f441ed9",
+    "type": "Argument",
+    "primary_claim": "question",
+    "purpose": "Decide whether Figure 2A–B alone warrants a causal repair edge in a pathway model.",
+    "verdict": "Not established by these panels",
+    "rationale": "A viability difference can arise through multiple processes. These panels do not measure repair or distinguish a change in proliferation from a change in cell death.",
+    "authors": [
+      "Codex · thesis session"
+    ],
+    "manifest_uri": "manifest.json"
+  },
+  "objects": [
+    {
+      "type": "Claim",
+      "name": "question",
+      "statement": "The reported combination response establishes that SOX5 acts through homologous recombination.",
+      "scope": "BT-474-OR and SNU-251-OR, Ghosh et al. Figure 2A–B"
+    },
+    {
+      "type": "Ground",
+      "name": "basis0",
+      "citation": "@response.verdict",
+      "rationale": "The reported comparison supports a response phenotype."
+    },
+    {
+      "type": "Ground",
+      "name": "basis1",
+      "citation": "@ghosh#assay",
+      "rationale": "The endpoint is viability. This is the same experiment, counted once."
+    },
+    {
+      "type": "Reference",
+      "name": "response",
+      "target_name": "response",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/response.json"
+      ],
+      "digest": "sha256:f542dc6aa6a2ca23b57b01df28e90a04ab150820200edea3c50d42889cf9fc43"
+    },
+    {
+      "type": "Reference",
+      "name": "ghosh",
+      "target_name": "ghosh",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/ghosh.json"
+      ],
+      "digest": "sha256:974bc683ebd52916cd2a93f280bfc46a567982f8d24eedd78c3e47410f8381bd"
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "grounded_by",
+      "source": "question",
+      "target": "basis0"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "question",
+      "target": "basis1"
+    }
+  ]
+}

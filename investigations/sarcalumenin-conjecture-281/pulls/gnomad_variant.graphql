@@ -1,0 +1,8 @@
+query G($v: String!) {
+  meta { gnomad_version: clinvar_release_date }
+  variant(variantId: $v, dataset: gnomad_r4) {
+    variant_id rsids chrom pos ref alt
+    genome { ac an homozygote_count populations { id ac an homozygote_count } }
+    exome { ac an homozygote_count populations { id ac an homozygote_count } }
+  }
+}

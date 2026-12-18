@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "name": "claude_data_gnomad_rs58255304_v1",
+    "type": "Data",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "title": "gnomAD v4 genotype counts at rs58255304 (chr16:4206754 TC>T), the SRL long-form exon frameshift site",
+    "description": "Allele counts by dataset and genetic-ancestry group. The counted (alternate) allele is the one-base deletion, T; the reference allele, TC, is the frameshifted one. `ac` = deletion allele count, `an` = alleles genotyped, `hom_alt` = participants homozygous for the deletion.",
+    "authors": [
+      "Genome Aggregation Database (gnomAD) Consortium"
+    ],
+    "import_method": "Query pulls/gnomad_variant.graphql sent to https://gnomad.broadinstitute.org/api with variantId 16-4206754-TC-T, dataset gnomad_r4, on 2026-12-18 by claude. The response is stored unchanged at pulls/gnomad_rs58255304.json. Rows are the `genome` and `exome` blocks: the total and each ancestry group with a non-zero allele number; the sex-specific rows and the HGDP and 1000 Genomes sub-population rows were left out. No value was altered.",
+    "counts": "key,dataset,group,ac,an,hom_alt\ngenome_all,genome,all,82788,151968,24102\ngenome_remaining,genome,remaining,1137,2112,317\ngenome_amr,genome,amr,6891,15282,1573\ngenome_fin,genome,fin,4788,10550,1075\ngenome_ami,genome,ami,572,910,186\ngenome_eas,genome,eas,1439,5162,207\ngenome_mid,genome,mid,204,294,73\ngenome_sas,genome,sas,1831,4820,371\ngenome_asj,genome,asj,1576,3470,363\ngenome_afr,genome,afr,31304,41454,11859\ngenome_nfe,genome,nfe,33046,67914,8078\nexome_all,exome,all,139271,304584,33044\nexome_remaining,exome,remaining,6942,14276,1748\nexome_amr,exome,amr,10196,27280,2017\nexome_fin,exome,fin,5907,12890,1364\nexome_mid,exome,mid,1662,2782,503\nexome_nfe,exome,nfe,77067,158986,18671\nexome_sas,exome,sas,23471,59744,4803\nexome_asj,exome,asj,5087,10788,1200\nexome_eas,exome,eas,2537,9210,355\nexome_afr,exome,afr,6402,8628,2383\n"
+  },
+  "objects": [
+    {
+      "name": "counts",
+      "type": "Content",
+      "groundable": true,
+      "description": "Deletion-allele counts by dataset and ancestry group.",
+      "addressing_method": "Held as CSV in the `counts` property. row=<key>&col=<column name> addresses one value; row=<key> alone addresses a row; col=<column name> alone addresses a column."
+    },
+    {
+      "name": "response",
+      "type": "Content",
+      "groundable": false,
+      "description": "The API response as received. Stored outside the Artifact; not offered as evidence in this form.",
+      "addressing_method": "The whole file. No addressing within it is defined.",
+      "location": "pulls/gnomad_rs58255304.json",
+      "access_method": "POST the query in pulls/gnomad_variant.graphql to https://gnomad.broadinstitute.org/api",
+      "content_digest": "sha256:75ce7e4ba461980c0b8427a8998e787c2288b6ec9587b0362b4033c4f4f3f0d5"
+    }
+  ],
+  "relationships": []
+}

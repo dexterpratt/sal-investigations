@@ -1,0 +1,137 @@
+{
+  "artifact": {
+    "name": "claude_arg_srl_splicing_variant_v1",
+    "type": "Argument",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "authors": [
+      "claude (Claude Fable 5.2)"
+    ],
+    "primary_claim": "C0",
+    "title": "Which variant lowers use of the SRL long-form exon",
+    "purpose": "The conjecture needs the frameshift itself, not a neighbour, to be what lowers long-form mRNA. This Argument asks how far public fine-mapping narrows the cause. It justifies the first edge of the pathway Model.",
+    "verdict": "Supported, with one named alternative. Fine-mapping of five long-form-exon QTLs leaves two candidates, the frameshift site rs58255304 and the missense marker rs9924822 531 bases away; in skeletal muscle the frameshift site is favoured strongly, in left ventricle less decisively. The page already names rs9924822 as a rival for the RNA effect and calls the question unresolved; what fine-mapping adds is the weight on each variant in each tissue. That the frame is shifted is known from sequence; that the shift is what changes splice-site choice is the open part.",
+    "rationale": "Every one of the five QTL credible sets has one or two variants, all within the exon cluster; none of the downstream variants that carry the heart-rate signals appears. The frameshift site leads four of five. The one set led by rs9924822 is a left-ventricle junction cluster. Statistics cannot separate two variants this tightly linked in every tissue; an allele-specific or minigene assay could. If the Assumption about the reference panel fails, the posterior probabilities shift but the two-candidate conclusion would probably survive, since both sets of tissues agree."
+  },
+  "objects": [
+    {
+      "name": "C0",
+      "type": "Claim",
+      "statement": "The lower use of the SRL long-form exon on the reference haplotype is attributable to the frameshift site rs58255304 or, less probably, to the linked missense variant rs9924822; no other variant appears in any of the five credible sets.",
+      "scope": "Human skeletal muscle and left ventricle, GTEx v10 as fine-mapped by Open Targets 26.09 (SuSiE); mostly European-ancestry donors. Concerns mRNA, not protein. Conditional on the causal variant being among those tested."
+    },
+    {
+      "name": "C1",
+      "type": "Claim",
+      "statement": "In skeletal muscle the frameshift site alone carries nearly all posterior probability for the splicing and exon-level effects.",
+      "scope": "GTEx v10 skeletal muscle, n = 871 as reported by Open Targets."
+    },
+    {
+      "name": "C2",
+      "type": "Claim",
+      "statement": "In left ventricle the effect is shared between the frameshift site and rs9924822, and one junction-level signal favours rs9924822.",
+      "scope": "GTEx v10 left ventricle, n = 481 as reported by Open Targets."
+    },
+    {
+      "name": "G1",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=bde30e4e37907f30878062dc4fb340e5&col=pip_frameshift",
+      "rationale": "Leafcutter splicing QTL in skeletal muscle: a one-variant credible set, the frameshift site, posterior probability 0.999.",
+      "criterion": "A credible set that included other variants with appreciable probability, or excluded the frameshift site, would count against the Claim."
+    },
+    {
+      "name": "G2",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=0c503a481bc5cd01d59755b5e228de4d&col=pip_frameshift",
+      "rationale": "Exon-level QTL for the long-form exon in skeletal muscle: frameshift site 0.934, the remainder on rs9924822."
+    },
+    {
+      "name": "G3",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=16c52d8911df92f9d93dd85747ee8810&col=pip_frameshift",
+      "rationale": "Exon-level QTL in left ventricle: frameshift site 0.663, rs9924822 0.337."
+    },
+    {
+      "name": "G4",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=98fb284559abf8142df5dd61b71d27e7&col=pip_frameshift",
+      "rationale": "Transcript-level QTL (ENST00000572111) in left ventricle: frameshift site 0.943."
+    },
+    {
+      "name": "G5",
+      "type": "Ground",
+      "citation": "@claude_data_srl_locus_summary_v1.signals#signals.row=cf106d9b9a0b1ff30d073ef8cb1275f3&col=pip_missense_marker",
+      "rationale": "A left-ventricle junction cluster where rs9924822 has 0.692 and the frameshift site 0.303: the evidence against a clean answer."
+    },
+    {
+      "name": "G6",
+      "type": "Ground",
+      "citation": "@claude_arg_conjecture_281_v1.C3",
+      "rationale": "The conjecture reports, from allele-specific reads in 58 heterozygotes, that the reference allele yields 0.39 times the long-form mRNA: an independent kind of evidence for the direction and size of the effect. The page also names rs9924822 as a possible contributor, in agreement with C2."
+    },
+    {
+      "name": "A1",
+      "type": "Assumption",
+      "rationale": "Premise: the causal variant is among those genotyped or imputed, and the SuSiE posterior probabilities are calibrated for a pair of variants in near-complete linkage. Not tested here. A structural or repeat variant absent from the panel would not appear in any credible set."
+    },
+    {
+      "name": "claude_arg_conjecture_281_v1",
+      "type": "Reference",
+      "target_name": "claude_arg_conjecture_281_v1",
+      "locations": [
+        "https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_v1.json"
+      ],
+      "digest": "sha256:4da24e169d26383b26b26f403b831a5a9a6aa14e87c595209acda2aa2c0cd5e1"
+    }
+  ],
+  "relationships": [
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C1"
+    },
+    {
+      "rel": "depends_on",
+      "source": "C0",
+      "target": "C2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G1"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C1",
+      "target": "G2"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G3"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G4"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C2",
+      "target": "G5"
+    },
+    {
+      "rel": "grounded_by",
+      "source": "C0",
+      "target": "G6"
+    },
+    {
+      "rel": "assumes",
+      "source": "C0",
+      "target": "A1"
+    }
+  ]
+}

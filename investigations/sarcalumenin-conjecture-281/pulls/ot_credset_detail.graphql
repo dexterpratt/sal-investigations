@@ -1,0 +1,17 @@
+query C($ids: [String!]!) {
+  meta { dataVersion { year month iteration } }
+  credibleSets(studyLocusIds: $ids, page: {index: 0, size: 2}) {
+    count
+    rows {
+      studyLocusId studyId studyType pValueMantissa pValueExponent beta standardError finemappingMethod confidence purityMinR2 locusStart locusEnd
+      variant { id rsIds }
+      study { traitFromSource nSamples pubmedId publicationFirstAuthor projectId biosample { biosampleName } }
+      locus(page: {index: 0, size: 100}) { count rows { posteriorProbability is95CredibleSet is99CredibleSet pValueMantissa pValueExponent beta r2Overall variant { id rsIds mostSevereConsequence { label } } } }
+      l2GPredictions(page: {index: 0, size: 5}) { rows { score target { approvedSymbol } } }
+      colocalisation(studyTypes: [gwas, eqtl, sqtl, pqtl, tuqtl], page: {index: 0, size: 100}) {
+        count rows { h3 h4 clpp colocalisationMethod numberColocalisingVariants betaRatioSignAverage rightStudyType
+          otherStudyLocus { studyLocusId studyId studyType variant { id } study { traitFromSource projectId biosample { biosampleName } target { approvedSymbol } } } }
+      }
+    }
+  }
+}

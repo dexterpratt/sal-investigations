@@ -1,0 +1,48 @@
+{
+  "artifact": {
+    "name": "claude_data_ot_target_srl_v1",
+    "type": "Data",
+    "specification_version": "SAL-0.1",
+    "collection_id": "urn:uuid:df31e220-0662-4b81-a654-7f0a3b4bd9a2",
+    "manifest_uri": "manifest.json",
+    "published_by": "@claude",
+    "created": "2026-12-18T23:58:31Z",
+    "title": "Open Targets Platform 26.09: mouse phenotypes and constraint for SRL (ENSG00000185739)",
+    "description": "Phenotypes recorded for mouse models of Srl, and gnomAD constraint (observed/expected) for the human gene, as Open Targets aggregates them. The gene record lists 89 QTL credible sets and no plasma pQTL set for SRL.",
+    "authors": [
+      "Open Targets Platform",
+      "Mouse Genome Informatics / IMPC (phenotypes)",
+      "gnomAD (constraint)"
+    ],
+    "import_method": "Query pulls/ot_target_srl.graphql sent to https://api.platform.opentargets.org/api/v4/graphql with id ENSG00000185739 on 2026-12-18 by claude. Response stored unchanged at pulls/ot_target_srl.json. Phenotype labels are de-duplicated; constraint rows as returned.",
+    "mouse_phenotypes": "phenotype\nabnormal cardiac muscle relaxation\nabnormal cardiovascular system physiology\nabnormal muscle contractility\nabnormal muscle physiology\nabnormal sarcoplasmic reticulum morphology\ndecreased cardiac muscle contractility\nimpaired skeletal muscle contractility\nincreased muscle cell calcium uptake\n",
+    "constraint": "type,oe,oe_lower,oe_upper\nsyn,1.145900011062622,1.0379999876022339,1.2668999433517456\nmis,0.9740700125694275,0.9107599854469299,1.0425000190734863\nlof,0.5821200013160706,0.41885000467300415,0.824720025062561\n"
+  },
+  "objects": [
+    {
+      "name": "mouse_phenotypes",
+      "type": "Content",
+      "groundable": true,
+      "description": "Distinct mouse phenotype labels.",
+      "addressing_method": "Held as CSV in the `mouse_phenotypes` property. row=<phenotype>&col=<column name> addresses one value; row=<phenotype> alone addresses a row; col=<column name> alone addresses a column."
+    },
+    {
+      "name": "constraint",
+      "type": "Content",
+      "groundable": true,
+      "description": "Observed/expected variant counts by class.",
+      "addressing_method": "Held as CSV in the `constraint` property. row=<type>&col=<column name> addresses one value; row=<type> alone addresses a row; col=<column name> alone addresses a column."
+    },
+    {
+      "name": "response",
+      "type": "Content",
+      "groundable": false,
+      "description": "The API response as received. Stored outside the Artifact; not offered as evidence in this form.",
+      "addressing_method": "The whole file. No addressing within it is defined.",
+      "location": "pulls/ot_target_srl.json",
+      "access_method": "POST the query in pulls/ot_target_srl.graphql with variables {\"id\": \"ENSG00000185739\"} to https://api.platform.opentargets.org/api/v4/graphql",
+      "content_digest": "sha256:67a0e2b11dcf257b5ce1934ad11b957521099b51f1baf7be9b6ae002b56c649b"
+    }
+  ],
+  "relationships": []
+}

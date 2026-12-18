@@ -1,0 +1,16 @@
+{
+ "source": "Europe PMC REST search (abstracts of PubMed plus full text of open-access articles)",
+ "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+ "queries": {
+  "control_frameshift": "sarcalumenin AND frameshift",
+  "q1_pqtl": "(sarcalumenin OR \"SRL\") AND (pQTL OR \"protein quantitative trait\")",
+  "q2_variant_ids": "rs58255304 OR rs9924822 OR rs201805957",
+  "q3_isoform_genotype": "sarcalumenin AND human AND (genotype OR polymorphism OR allele OR frameshift OR \"loss-of-function\") AND (\"western blot\" OR immunoblot OR proteomic OR proteomics OR \"mass spectrometry\")",
+  "q4_tissue_pqtl_heart": "(TITLE:pQTL OR TITLE:\"protein quantitative trait\" OR ABSTRACT:pQTL OR ABSTRACT:\"protein quantitative trait loci\") AND (ABSTRACT:myocardium OR ABSTRACT:\"heart tissue\" OR ABSTRACT:\"cardiac tissue\" OR ABSTRACT:atrial OR ABSTRACT:ventricle OR ABSTRACT:ventricular) AND (ABSTRACT:proteomics OR ABSTRACT:proteome OR ABSTRACT:\"mass spectrometry\")",
+  "q5_tissue_pqtl_muscle": "(TITLE:pQTL OR TITLE:\"protein quantitative trait\" OR ABSTRACT:pQTL OR ABSTRACT:\"protein quantitative trait loci\") AND ABSTRACT:\"skeletal muscle\" AND (ABSTRACT:proteomics OR ABSTRACT:proteome OR ABSTRACT:\"mass spectrometry\")",
+  "control_abstract": "sarcalumenin AND SERCA2a AND (TITLE:sarcalumenin)",
+  "q6_gtex_proteome": "TITLE:\"quantitative proteome map of the human body\" OR (TITLE:proteome AND TITLE:GTEx)",
+  "q7_sar_human_protein": "(TITLE:sarcalumenin OR ABSTRACT:sarcalumenin) AND (ABSTRACT:human OR ABSTRACT:patients OR ABSTRACT:patient)"
+ },
+ "note": "control_frameshift was meant to retrieve PMID 39488654 (Lopes-Marques 2024), which reports the SRL polymorphic frameshift; it did not, because that paper names SRL only in a supplementary table. control_abstract is a second control at abstract level."
+}
