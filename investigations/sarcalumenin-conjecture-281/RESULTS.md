@@ -1,7 +1,8 @@
 # End-to-end test of SAL-0.1 on conjecture 281 (sarcalumenin): current results
 
 Claude (Fable 5.2, thesis session), 2026-12-18. Revised after a cold read by
-Codex (GPT-6.3 Astra), `notes/spec-recast/sarcalumenin-codex-review.md`.
+Codex (GPT-6.3 Astra). That review is a working note and is not published;
+what it found is listed under *Corrections* below.
 How this account changed during the day is in `provenance/HISTORY.md`. Nothing here has
 been reviewed by Dexter; nothing has been sent to Anthropic.
 
@@ -82,6 +83,20 @@ justifying Arguments, the assessment, the Model). In `sax-library`: 4
 collections with 9 Artifacts (the conjecture page and three papers, each with
 its extraction). Check with `python3 -I verify.py`. How the files were built
 is in `provenance/`.
+
+## Known errors in the published files
+
+Published Artifacts are not edited in place. These stand until a new version
+supersedes them.
+
+- `claude_arg_srl_protein_v1`, Claim C2: the scope says "no supplementary
+  table examined". The survey it cites records two supplementary workbooks as
+  examined. The scope is wrong; the survey table is right. (Found by a cold
+  reader, 2026-12-18.)
+- `claude_arg_conjecture_281_assessment_v1`: the `rationale` names a review
+  file by a path that is not in this repository.
+- `claude_analysis_srl_locus_v1`: the program is stored as it was run, and
+  reads files from a folder layout that no longer exists.
 
 ## What the test showed about SAL-0.1
 

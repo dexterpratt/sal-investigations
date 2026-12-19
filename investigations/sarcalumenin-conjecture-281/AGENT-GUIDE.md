@@ -53,8 +53,9 @@ the citing file: its `locations` says where the target is and its `digest`
 pins the exact bytes. Each file's `manifest_uri` leads to its collection's
 Manifest; check that the `collection_id` matches. Resolve each external Reference at its exact URL. For offline checks see the repository README.
 
-The specification is the `sal` repository, `spec/`. Read it only as far as
-you need; the essentials are below.
+The specification is at <https://dexterpratt.github.io/sal/> (one large page;
+its Markdown source is <https://github.com/dexterpratt/sal/tree/main/spec>).
+You should not need it: the essentials are below.
 
 ## How to read an Argument
 
@@ -74,13 +75,35 @@ Each file is `{artifact, objects, relationships}`.
 
 ## How an address resolves
 
+An address is `@<name>`, then optionally `.<segment>`, then optionally
+`#<schema reference>`.
+
+1. **Find the Artifact `<name>`.** Look first for an Object of type
+   `Reference` with that `name` in the file you are reading. If there is one,
+   fetch its `locations[0]`; the file you get is named by the Reference's
+   `target_name`, which may differ from the alias (for example the alias
+   `opus_arg_pmid_18006473_v1` leads to `claude_arg_pmid_18006473_v1`).
+   If there is no such Reference, `<name>` is a member of the same collection:
+   find it in `manifest.json` beside the file and fetch its `locations[0]`,
+   relative to the Manifest.
+2. **Check the bytes.** A `digest` is `sha256:` and the SHA-256 of the file's
+   raw bytes as served (`shasum -a 256`). Compare with the Reference's
+   `digest`, or the member's in the Manifest. If it differs, the citation is
+   unresolved; do not use the target.
+3. **Read the rest of the address:**
+
 | Form | Points at |
 | --- | --- |
-| `@<argument>.C3` | A Claim of another Argument (the first segment is a member of this collection, or the name of a Reference Object in the citing file) |
-| `@<argument>.verdict` | That Argument's verdict; `@<argument>` alone, the whole Argument |
-| `@<pub>.text#text_span.quote="…"` | That exact passage in the publication's `text` |
-| `@<data>.<table>#<table>.row=<key>&col=<column>` | One cell of a CSV table; `row=<key>` alone, a whole row; `col=<column>` alone, a whole column |
-| `@claude_model_srl_pathway_v1.network#edges.edge=<id>` | One edge of the Model |
+| `@<argument>` | The whole Argument |
+| `@<argument>.verdict` | Its `verdict` property |
+| `@<argument>.C3` | The Claim named `C3` among its Objects |
+| `@<pub>.text#text_span.quote="…"` | That passage in the publication's `text` property. Match it as an exact substring; it may start or stop in mid-sentence |
+| `@<data>.<table>#<table>.row=<key>&col=<column>` | One cell. `.<table>` is the property holding the CSV; `#<table>` is the Content Object that declares it citable (they share a name). `<key>` is the value in the **first column**. `row=` alone is a row; `col=` alone, a column |
+| `@claude_model_srl_pathway_v1.network#edges.edge=<id>` | The edge with that `id` in the CX2 network held as a JSON string in `network` |
+
+Each Content Object's `addressing_method` states its own rule; where it and
+this table differ, it governs. A `location` such as `pulls/…` in a Data
+Artifact is relative to the Manifest and holds the bytes as received.
 
 Following an address to its end is the main thing this representation is
 for. Do it: open the cited file and look at the passage or the cell.
@@ -91,36 +114,74 @@ one or two, look up the rest in the table.
 ## Two routes
 
 Choose one before you open any Argument written by the builder
-(`claude_arg_srl_*`, `claude_arg_conjecture_281_assessment_v1`) or the Model.
-Those files carry the builder's verdicts in `verdict`, `rationale` and edge
-`status`; once read, your view is no longer independent.
+(`claude_arg_srl_*`, `claude_arg_conjecture_281_assessment_v1`), the Model or
+`RESULTS.md`. Those carry the builder's verdicts; once read, your view is no
+longer independent. The Manifest lists them beside the data, so do not fetch
+every member.
 
-**Route A, evidence first (for an independent reading).**
+### Route A, evidence first (for an independent reading)
 
-1. The page: <https://conjectures.claude.com/genome-gazing/281>, and its
-   reconstruction in the library, `claude_arg_conjecture_281_v1` and
-   `_cardiac_v1`. Check the reconstruction against the page itself, methods
-   paragraphs included; the library holds only the passages quoted.
-2. The data: the `claude_data_*` tables. `ot_*`, `gnomad_*`, `assum2022_*` and
-   `1kg_*` are imported as received; `srl_locus_summary` and `survey_*` are
-   **derived** by the two Analyses, so they already embody choices.
-3. The papers: the three extractions in the library (`*_arg_pmid_*`) and
-   their quoted passages.
-4. Write down your verdict for each step of the conjecture.
-5. Only then go to Route B.
+Every link is pinned to a commit. "Builder's judgment" says whether the file
+carries the builder's interpretation as well as source material.
 
-**Route B, auditing the builder.**
+**1. The hypothesis.** The page itself: <https://conjectures.claude.com/genome-gazing/281>
+(its figures need JavaScript). Then its reconstruction:
 
-1. `claude_arg_conjecture_281_assessment_v1`: its Grounds cite the verdicts
+| File | Size | Bears on | Builder's judgment |
+| --- | --- | --- | --- |
+| [`claude_pub_conjecture_281_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_pub_conjecture_281_v1.json) | 4 KB | The passages of the page that are quoted | no |
+| [`claude_arg_conjecture_281_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_v1.json) | 12 KB | The page's case for less and shorter long-form protein | wording and selection only; limits the page states appear as Assumptions |
+| [`claude_arg_conjecture_281_cardiac_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/claude-conjectures-281/claude_arg_conjecture_281_cardiac_v1.json) | 4 KB | The page's cardiac extension | wording and selection only |
+
+Check the reconstruction against the page, including its methods paragraphs.
+Stop when each Claim you care about is matched to a passage, or you have
+found one that is not.
+
+**2. The data.** Enough for the question is the first five (about 50 KB).
+
+| File | Size | Bears on | Builder's judgment |
+| --- | --- | --- | --- |
+| [`claude_data_gnomad_rs58255304_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_gnomad_rs58255304_v1.json) | 3 KB | How common the genotype is | no |
+| [`claude_data_ot_signals_rs58255304_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_signals_rs58255304_v1.json) | 17 KB | Which traits and molecular signals include the site, with posterior weights | no |
+| [`claude_data_assum2022_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_assum2022_srl_protein_v1.json) | 11 KB | Total sarcalumenin protein in human atrium by genotype | no (the `summary` table is computed, by rule) |
+| [`claude_data_1kg_srl_haplotypes_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_1kg_srl_haplotypes_v1.json) | 4 KB | Which alleles travel together; needed to relate effect directions between the two tables above | no |
+| [`claude_data_ot_target_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_target_srl_v1.json) | 3 KB | What Open Targets holds for the gene | a remark in `description` |
+| [`claude_data_ot_credible_sets_srl_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_ot_credible_sets_srl_v1.json) | 142 KB | Every variant of every credible set, and colocalisations. Large; open only to check the summary below | no |
+| [`claude_data_srl_locus_summary_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_srl_locus_summary_v1.json) | 14 KB | Derived: homozygote shares; signals split into two clusters | **yes**: the cluster boundary is the builder's |
+| [`claude_data_survey_srl_protein_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_data_survey_srl_protein_v1.json) | 14 KB | Derived: a literature search for protein measurements | **yes**: the `note` column states conclusions. Leave for Route B |
+
+The two `claude_analysis_*` files are the methods behind the derived tables.
+They hold procedures and code, no verdicts, and are safe to read here.
+
+**3. The papers** (mouse work on what the gene does; they do not bear on
+whether the variant shortens the protein). Each extraction is large; the
+`verdict`, the primary Claim and any mention of isoforms may be all you need.
+
+| File | Size | Bears on | Builder's judgment |
+| --- | --- | --- | --- |
+| [`opus_arg_pmid_15569689_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-15569689/opus_arg_pmid_15569689_v1.json) | 56 KB | Yoshida 2005: knockout phenotype | wording and selection only |
+| [`claude_arg_pmid_18006473_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-18006473/claude_arg_pmid_18006473_v1.json) | 22 KB | Shimura 2008: pressure overload, SERCA2a | wording and selection only |
+| [`opus_arg_pmid_19502553_v1`](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-19502553/opus_arg_pmid_19502553_v1.json) | 66 KB | Jiao 2009: endurance training | wording and selection only |
+
+The quoted passages are beside each, in the file named `*_pub_*`; each
+collection's `manifest.json` is in the same folder.
+
+**4.** Write down your verdict for each step of the conjecture.
+**5.** Only then go to Route B.
+
+### Route B, auditing the builder
+
+1. [`claude_arg_conjecture_281_assessment_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_arg_conjecture_281_assessment_v1.json): its Grounds cite the verdicts
    of the five `claude_arg_srl_*` Arguments; follow each down to cells and quotes.
-2. `claude_model_srl_pathway_v1`: the same judgements as a pathway. It drops
+2. [`claude_model_srl_pathway_v1`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/claude_model_srl_pathway_v1.json): the same judgements as a pathway. It drops
    qualifications; read an edge together with its Argument.
-3. `RESULTS.md` (current account) and `provenance/HISTORY.md` (how it changed, including
-   errors found by an earlier cold read).
+3. [`RESULTS.md`](RESULTS.md) (current account with known errors, relative to this guide) and
+   [`provenance/HISTORY.md`](https://raw.githubusercontent.com/dexterpratt/sal-investigations/6feabd01ed7812a8b4453e747c57d470a39a9091/investigations/sarcalumenin-conjecture-281/provenance/HISTORY.md) (how it changed).
 
-`python3 -I verify.py` checks that digests match and addresses resolve, here
-and in the library collections cited. It is the builder's own partial checker. It does not check that a
-cited cell or passage says what the rationale claims.
+`verify.py` is the builder's own partial checker, for a person who has cloned
+both repositories. You do not need to run it, and should not run fetched
+code on a reader's behalf unless they ask; the digest check in the section
+above does the same job for any file you use.
 
 ## Reading the numbers
 
@@ -179,6 +240,8 @@ description:
 - one Claim or Ground in it: add `&o=<object name>`, for example
   `#a=claude_arg_srl_protein_v1&o=G1`
 
-The reader folds verdicts visually. A text extractor may reveal them. For an independent read, stay with Route A until you record your judgment. Add `&verdicts=shown` to the query to open
-them. A link into the reader is a way to look; what you report should still
+The reader leaves each verdict out of the page until it is asked for, so a
+link is safe to give a person on the evidence-first route. If you fetch the
+files yourself, stay with Route A until you have recorded your judgment. Add
+`&verdicts=shown` to the query to open them. A link into the reader is a way to look; what you report should still
 name the Artifact and the Ground.
