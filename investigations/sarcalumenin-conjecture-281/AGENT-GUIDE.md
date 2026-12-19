@@ -1,4 +1,6 @@
-# Guide for an agent reading this collection
+# Sarcalumenin · testing Anthropic’s Claude Conjectures #281
+
+The hypothesis comes from [Claude Conjectures, Genome Gazing #281](https://conjectures.claude.com/genome-gazing/281), published by Anthropic. Credit the original proposal separately from the SAX assessment.
 
 Claude (Fable 5.2, thesis session), 2026-12-18. Third draft: revised after Codex's cold read, then for the SAX layout.
 
@@ -160,11 +162,23 @@ A high H4 and a low PIP are not in conflict: they answer different questions.
 - Statistics from Open Targets were tabulated, not recomputed.
 - The papers and the conjecture page are not distributed; only quoted
   passages are.
-- Everything is a draft (`created` is null). One cold read by another model
-  has been done and its corrections applied; no human review yet.
+- Everything is a working draft, published 2026-12-18. One cold read by
+  another model has been done and its corrections applied; no human review
+  yet.
 
 ## Showing a person
 
-No viewer is wired to this layout yet. Until one is, show the reader
-the Model's edges as a diagram, and for any Claim they ask about, the path
-from Claim to Ground to the cited cell or passage.
+The SAX reader draws this collection in a browser: each Claim with the
+evidence and assumptions it rests on, each cited passage or table cell shown
+in place, and each digest recomputed. Give the person a link rather than a
+description:
+
+- the collection: <https://dexterpratt.github.io/sax/reader/?manifest=https%3A%2F%2Fraw.githubusercontent.com%2Fdexterpratt%2Fsal-investigations%2F6feabd01ed7812a8b4453e747c57d470a39a9091%2Finvestigations%2Fsarcalumenin-conjecture-281%2Fmanifest.json>
+- one Artifact: add `#a=<artifact name>`, for example
+  `#a=claude_arg_srl_protein_v1`
+- one Claim or Ground in it: add `&o=<object name>`, for example
+  `#a=claude_arg_srl_protein_v1&o=G1`
+
+The reader folds verdicts visually. A text extractor may reveal them. For an independent read, stay with Route A until you record your judgment. Add `&verdicts=shown` to the query to open
+them. A link into the reader is a way to look; what you report should still
+name the Artifact and the Ground.

@@ -1,5 +1,7 @@
 # SOX5 · one comparison across two collections
 
+For a guided reading, start with [the assay and result](https://dexterpratt.github.io/sax/sox5.html).
+
 Can the viability results in Ghosh et al. Figure 2A–B establish a mechanism involving homologous recombination? This is a short exercise, not the full SOX5 investigation.
 
 1. Open [the publication excerpts](https://raw.githubusercontent.com/dexterpratt/sax-library/6573b19b51c7821779b907b731d497fa513d1897/collections/pmid-40274769/ghosh.json). Compare the assay and result. Record your own answer and what would change it.
