@@ -137,7 +137,7 @@ Check the reconstruction against the page, including its methods paragraphs.
 Stop when each Claim you care about is matched to a passage, or you have
 found one that is not.
 
-**2. The data.** Enough for the question is the first five (about 50 KB).
+**2. The data.** Enough for the question is the first five (about 38 KB).
 
 | File | Size | Bears on | Builder's judgment |
 | --- | --- | --- | --- |
@@ -240,8 +240,12 @@ description:
 - one Claim or Ground in it: add `&o=<object name>`, for example
   `#a=claude_arg_srl_protein_v1&o=G1`
 
-The reader leaves each verdict out of the page until it is asked for, so a
-link is safe to give a person on the evidence-first route. If you fetch the
+The reader leaves each Argument's verdict and stated reasoning out of the
+page until they are asked for. That is not the whole of the builder's
+judgment: Claim scopes, Ground rationales and the Model's edge statuses are
+shown, and they often say how a step came out. On the evidence-first route,
+give a person links to Data and to the library; give links to the builder's
+Arguments and the Model afterwards. If you fetch the
 files yourself, stay with Route A until you have recorded your judgment. Add
 `&verdicts=shown` to the query to open them. A link into the reader is a way to look; what you report should still
 name the Artifact and the Ground.
