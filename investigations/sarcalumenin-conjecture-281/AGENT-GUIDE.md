@@ -83,7 +83,8 @@ An address is `@<name>`, then optionally `.<segment>`, then optionally
    fetch its `locations[0]`; the file you get is named by the Reference's
    `target_name`, which may differ from the alias (for example the alias
    `opus_arg_pmid_18006473_v1` leads to `claude_arg_pmid_18006473_v1`).
-   If there is no such Reference, `<name>` is a member of the same collection:
+   If there is no such Reference, `<name>` is a member of the same collection
+   (or, as in `published_by: "@claude"`, a Publisher Object in the Manifest):
    find it in `manifest.json` beside the file and fetch its `locations[0]`,
    relative to the Manifest.
 2. **Check the bytes.** A `digest` is `sha256:` and the SHA-256 of the file's
@@ -196,6 +197,27 @@ above does the same job for any file you use.
 | `ex_`, `sq_`, `tx_` + `sm`, `lv` | Exon, splicing and transcript QTL signals in skeletal muscle and left ventricle |
 
 A high H4 and a low PIP are not in conflict: they answer different questions.
+
+### Columns that need explaining
+
+| Column (table) | Meaning |
+| --- | --- |
+| `ac`, `an`, `hom_alt` (gnomAD `counts`) | Deletion-allele count, alleles genotyped, people homozygous for the deletion. Reference homozygotes = `an`/2 − heterozygotes − `hom_alt`, with heterozygotes = `ac` − 2 × `hom_alt` |
+| `hwe_expected_pct` (`refhom`) | The share of reference homozygotes expected from the allele frequency alone, for comparison with the share counted |
+| `lead_p`, `lead_beta` (`signals`) | Of the set's lead variant, per copy of its alternate allele, in the units of the original study, which the table does not record. Many traits are transformed, so do not compare magnitudes across rows or with figures in milliseconds on the conjecture page |
+| `pip_rs58255304`, `pip_frameshift`, `pip_missense_marker` | The posterior probability a set gives to the frameshift site, or to rs9924822 |
+| `rank_frameshift` | The frameshift site's rank by posterior probability within its set; 1 is the top variant |
+| `pip_mass_exon_cluster`, `pip_mass_downstream_cluster` | The summed posterior probability of a set's variants that fall in each of the builder's two position bins |
+| `beta_sign` (`colocalisations`, `coloc`) | As Open Targets reports it for a pair of signals: 1 if their effects run the same way, −1 if opposite |
+| `effect_allele` (Assum tables) | The allele `beta` is counted on, from the study's allele map. The map was read only for the variants nearest the frameshift; **blank means not looked up**, and the sign of that row's `beta` cannot be interpreted |
+| `tests_in_window` (Assum `summary`) | Tests for the gene within chr16:4,250,000–4,275,000 (GRCh37), the stretch kept in the three tables |
+| `fdr` (Assum tables) | The study's own false discovery rate across all its tests, not recomputed here |
+| `r2`, `frameshift_ref_with_other` … (`haplotypes`) | Counts of phased 1000 Genomes haplotypes by the allele carried at the frameshift site and at the linked variant. Use these to carry an effect direction from one variant to the other |
+
+Rows for **ITGB6** in the Open Targets tables are a plasma-protein signal for
+another gene's product whose credible set happens to contain the variant.
+They are there because the table lists every set that contains it; they are
+not a measurement of sarcalumenin.
 
 ## Questions worth asking
 
